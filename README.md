@@ -19,19 +19,13 @@
 
 ## 真实运行截图
 
-Genomic Research Studio 将数据集身份、真实构成与替换矩阵组成研究工作台。概览不再使用四指标加纵向图表卡片的排列；深墨蓝身份区、青绿/紫色替换语义与浅色证据表面形成独立视觉系统。矩阵与构成图可导出 SVG，其他分布图继续支持 PNG，筛选结果支持 CSV。
+科研编辑式工作台以真实位置图版开篇，穿插变异构成、替换矩阵与范围说明。
 
-![1440×900 概览](docs/screenshots/studio/overview-1440x900.png)
+![概览](docs/screenshots/editorial/overview.png)
 
-![变异记录、筛选轨与详情](docs/screenshots/studio/after-variants.png)
+[统计分析](docs/screenshots/editorial/analysis.png) · [项目说明](docs/screenshots/editorial/about.png) · [数据集管理](docs/screenshots/editorial/datasets.png) · [变异浏览](docs/screenshots/editorial/variants.png) · [窄屏概览](docs/screenshots/editorial/overview-mobile.png)
 
-![统计探索与标准 SNV 关系](docs/screenshots/studio/after-analysis.png)
-
-![文件目录与导入工作区](docs/screenshots/studio/after-datasets.png)
-
-![概览实际前后对照](docs/screenshots/studio/compare-overview.png)
-
-完整构图方案、Token、计算口径、三页前后对照与真实验收见 [Genomic Studio 设计与验收](docs/GENOMIC-STUDIO-DESIGN.md)。上一轮 [工作空间重设计](docs/WORKSPACE-REDESIGN.md) 与 [原生层级方案](docs/NATIVE-REDESIGN.md) 保留为历史记录。
+参考图观察、页面规划与验收见 [科研编辑式设计](docs/SCIENTIFIC-EDITORIAL.md)。上一轮记录见 [Genomic Research Studio](docs/GENOMIC-STUDIO-DESIGN.md)。
 
 ## 快速运行
 
