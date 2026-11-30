@@ -19,13 +19,13 @@
 
 ## 真实运行截图
 
-科研编辑式工作台以真实位置图版开篇，穿插变异构成、替换矩阵与范围说明。
+概览把数据集上下文、变异总量、替换矩阵、构成和数据特征组织为一个连续工作区。
 
-![概览](docs/screenshots/editorial/overview.png)
+![概览](docs/screenshots/workbench/overview.png)
 
-[统计分析](docs/screenshots/editorial/analysis.png) · [项目说明](docs/screenshots/editorial/about.png) · [数据集管理](docs/screenshots/editorial/datasets.png) · [变异浏览](docs/screenshots/editorial/variants.png) · [窄屏概览](docs/screenshots/editorial/overview-mobile.png)
+[统计分析](docs/screenshots/workbench/analysis.png) · [变异浏览](docs/screenshots/workbench/variants.png) · [数据集管理](docs/screenshots/workbench/datasets.png) · [项目说明](docs/screenshots/workbench/about.png) · [窄屏概览](docs/screenshots/workbench/overview-mobile.png)
 
-参考图观察、页面规划与验收见 [科研编辑式设计](docs/SCIENTIFIC-EDITORIAL.md)。上一轮记录见 [Genomic Research Studio](docs/GENOMIC-STUDIO-DESIGN.md)。
+[上版概览](docs/screenshots/editorial/overview.png)保留作结构对照。
 
 ## 快速运行
 
