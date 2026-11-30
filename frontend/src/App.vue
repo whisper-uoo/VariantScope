@@ -583,7 +583,10 @@ onBeforeUnmount(() => {
             :selected="selected"
             @select="choose"
           />
-          <LoadingSkeleton v-if="busy && !stats" />
+          <LoadingSkeleton
+            v-if="busy && !stats"
+            :studio="view === 'overview'"
+          />
           <div v-if="!selected && !busy" class="empty-state page-empty">
             <UiIcon name="datasets" />
             <h2>从一份 VCF 开始探索</h2>

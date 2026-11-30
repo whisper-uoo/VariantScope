@@ -494,7 +494,7 @@ button.composition-row:hover {
 .matrix-reading > div > span {
   display: block;
   font-size: 10px;
-  color: #667d78;
+  color: #587269;
 }
 .matrix-reading > div > strong {
   font-size: 25px;
@@ -516,12 +516,12 @@ button.composition-row:hover {
 }
 .reading-peak p {
   font-size: 10px;
-  color: #667d78;
+  color: #587269;
   line-height: 1.7;
 }
 .matrix-reading > p {
   font-size: 11px;
-  color: #667d78;
+  color: #587269;
 }
 .matrix-legend {
   display: flex;
@@ -549,7 +549,7 @@ button.composition-row:hover {
   justify-content: space-between;
   gap: 10px;
   font-size: 9px;
-  color: #667d78;
+  color: #587269;
   border-top: 1px solid #e7ece3;
   margin: 0 20px;
   padding: 10px 0;
@@ -1218,7 +1218,7 @@ button.composition-row:hover {
 }
 .analysis-composition-panel > p {
   font-size: 10px;
-  color: #6e856d;
+  color: #587453;
   line-height: 1.9;
   margin: 10px 20px 17px;
 }
@@ -1298,7 +1298,7 @@ button.composition-row:hover {
 }
 .scope-boundary {
   font-size: 10px;
-  color: #758c70;
+  color: #607b59;
   margin-top: 8px;
 }
 .genome-scope .chart-panel {
@@ -1396,7 +1396,7 @@ button.composition-row:hover {
 }
 .chart-footer {
   border-color: #e2eadb;
-  color: #6e866f;
+  color: #5b765a;
 }
 .status-badge.ready {
   color: #368269;
@@ -2095,4 +2095,87 @@ button.composition-row:hover {
 .analysis-composition-panel .composition-export {
   right: 18px;
   top: -30px;
+}
+.studio-skeleton {
+  padding: 0;
+}
+.skeleton-studio-banner {
+  height: 230px;
+  border-radius: 12px;
+  background: #173b47;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.skeleton-studio-banner i {
+  height: 13px;
+  background: #638c9054;
+  width: 32%;
+  border-radius: 4px;
+}
+.skeleton-studio-banner i:nth-child(2) {
+  height: 27px;
+  width: 47%;
+}
+.skeleton-studio-banner i:nth-child(3) {
+  height: 40px;
+  width: 20%;
+}
+.skeleton-studio-bench {
+  display: grid;
+  grid-template-columns: 1.92fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+.skeleton-studio-bench > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  padding: 35px 45px;
+  background: #fffefa;
+  border: 1px solid #d3dfd0;
+  border-radius: 10px;
+}
+.skeleton-studio-bench > div i {
+  height: 43px;
+  border-radius: 5px;
+  background: #e1ebe1;
+}
+.skeleton-studio-bench > aside {
+  border: 1px solid #d3dfd0;
+  background: #e7f0e5;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 27px;
+}
+.skeleton-studio-bench > aside i {
+  height: 40px;
+  background: #d4e3d2;
+  border-radius: 5px;
+}
+@media (max-width: 759px) {
+  .skeleton-studio-banner {
+    height: 330px;
+  }
+  .skeleton-studio-banner i {
+    width: 60%;
+  }
+  .skeleton-studio-banner i:nth-child(2) {
+    width: 90%;
+  }
+  .skeleton-studio-banner i:nth-child(3) {
+    width: 45%;
+  }
+  .skeleton-studio-bench {
+    grid-template-columns: 1fr;
+  }
+  .skeleton-studio-bench > div {
+    padding: 25px;
+  }
+  .skeleton-studio-bench > aside {
+    height: 150px;
+  }
 }
