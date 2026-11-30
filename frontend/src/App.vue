@@ -470,7 +470,7 @@ onBeforeUnmount(() => {
           <section class="about-cover">
             <div>
               <p class="folio">VariantScope / 项目说明</p>
-              <h1>从原始记录<br />到可复现的分析</h1>
+              <h1>项目说明</h1>
               <p>
                 面向软件工程与生物信息学课程的 VCF
                 工作台。每一项统计都有明确的输入范围，每一条结果都可回到文件中的原始字段。
@@ -482,7 +482,7 @@ onBeforeUnmount(() => {
                 role="img"
                 aria-label="架构图，Vue 经 HTTP 调用 Spring Boot，服务从 VCF 导入并读写 MySQL"
               >
-                <g fill="none" stroke="#83b3aa" stroke-width="1.5">
+                <g fill="none" stroke="#537e7b" stroke-width="1.5">
                   <path
                     d="M180 58v32m-6-6 6 6 6-6M180 130v28m-6-6 6 6 6-6M80 109h34m-6-6 6 6-6 6"
                   />
@@ -492,13 +492,13 @@ onBeforeUnmount(() => {
                   <ellipse cx="180" cy="167" rx="62" ry="10" />
                   <path d="M118 167v15c0 14 124 14 124 0v-15" />
                 </g>
-                <g fill="#e3f0e8" text-anchor="middle" font-size="13">
+                <g fill="#283f4b" text-anchor="middle" font-size="13">
                   <text x="180" y="43">Vue 3</text>
                   <text x="180" y="114">Spring Boot</text>
                   <text x="46" y="114">VCF</text>
                   <text x="180" y="185">MySQL</text>
                 </g>
-                <text x="197" y="77" fill="#a7c8bd" font-size="10">HTTP</text>
+                <text x="197" y="77" fill="#4a676f" font-size="10">HTTP</text>
               </svg>
               <figcaption>客户端请求与数据流</figcaption>
             </figure>

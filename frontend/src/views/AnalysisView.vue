@@ -23,7 +23,7 @@ const positions = computed(() =>
   <div class="studio-analysis">
     <header class="analysis-digest">
       <div>
-        <span class="section-index">EXPLORATION SCOPE</span>
+        <span class="section-index">当前分析范围</span>
         <h2>
           <strong class="tabular">{{ number(stats.total) }}</strong>
           条记录的结构与质量
@@ -87,7 +87,7 @@ const positions = computed(() =>
       点击类型、Contig 或 FILTER 可继续筛选。
     </p>
     <header v-if="section !== 'quality'" class="report-chapter">
-      <span class="folio">01 / 替换与构成</span>
+      <span class="folio">替换与构成</span>
       <h2>哪些记录进入替换谱？</h2>
       <p>用类型构成核对统计分母，再逐格查看 REF → ALT 的方向与计数。</p>
     </header>
@@ -120,7 +120,7 @@ const positions = computed(() =>
     </div>
     <section v-if="section !== 'quality'" class="genome-scope">
       <header>
-        <span class="folio">02 / 基因组范围</span>
+        <span class="folio">基因组范围</span>
         <h2>位置与范围</h2>
       </header>
       <div class="scope-contigs">
@@ -161,7 +161,7 @@ const positions = computed(() =>
       v-if="section !== 'composition'"
       class="report-chapter report-quality"
     >
-      <span class="folio">03 / 记录质量</span>
+      <span class="folio">记录质量</span>
       <h2>读出质量值与过滤标签</h2>
     </header>
     <div v-if="section !== 'composition'" class="studio-quality-grid">

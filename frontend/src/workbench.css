@@ -1,0 +1,477 @@
+/* Shared workbench surfaces and typography. Data marks retain their own palette. */
+:root {
+  --font-ui:
+    -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC",
+    "Source Han Sans SC", "Segoe UI", sans-serif;
+  --surface: #fff;
+  --surface-subtle: #f6f7f8;
+  --border: #dce1e5;
+  --text: #24333d;
+  --text-secondary: #50606b;
+  --text-muted: #596976;
+  --studio-ink: #24333d;
+  --studio-paper: #fff;
+  --studio-tint: #f6f7f8;
+}
+.app-shell {
+  background: #f6f7f8;
+  font-variant-numeric: tabular-nums;
+}
+.main-content {
+  margin-left: 0;
+}
+.workspace-header {
+  height: 57px;
+  padding: 0 max(24px, calc((100vw - 1248px) / 2));
+  gap: 18px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+.editorial-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.editorial-brand span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: #fff;
+  background: #315661;
+  font-weight: 600;
+}
+.editorial-nav {
+  display: flex;
+  align-self: stretch;
+  gap: clamp(12px, 2.2vw, 29px);
+  margin-inline: auto;
+}
+.editorial-nav a {
+  display: flex;
+  align-items: center;
+  border-block: 2px solid transparent;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.editorial-nav a[aria-current="page"] {
+  color: #1c625b;
+  border-bottom-color: #247e78;
+  font-weight: 600;
+}
+.sidebar-collapsed .editorial-nav {
+  visibility: hidden;
+}
+.page-content {
+  max-width: 1320px;
+  padding: 24px 36px 0;
+}
+.page-heading h1,
+.studio-identity h1,
+.about-cover h1 {
+  color: var(--text);
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.page-heading p {
+  color: var(--text-secondary);
+}
+.folio,
+.section-index {
+  color: var(--text-muted);
+  font: 500 11px/1.5 var(--font-ui);
+  letter-spacing: 0;
+}
+.studio-panel-heading h2,
+.studio-composition h2,
+.workflow-spread h2,
+.documentation-panel h2 {
+  font: 600 15px/1.4 var(--font-ui);
+  color: var(--text);
+}
+.dataset-studio {
+  display: block;
+  isolation: auto;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.dataset-studio::before {
+  content: none;
+}
+.studio-identity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.studio-dataset {
+  min-width: 0;
+}
+.studio-file-control {
+  margin-top: 10px;
+}
+.studio-file-control label {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.studio-file-control select {
+  height: 32px;
+  max-width: 340px;
+  background: #fff;
+  color: var(--text);
+  border-color: #cbd3d9;
+  font-size: 13px;
+}
+.studio-file-control .text-button {
+  color: #206a64;
+}
+.studio-context {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.studio-context span + span {
+  border-color: var(--border);
+}
+.studio-records {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+.studio-records > div {
+  gap: 4px;
+  flex-direction: column;
+}
+.studio-records strong {
+  font-size: 30px;
+  font-weight: 550;
+}
+.studio-records > div > span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.studio-browse {
+  color: #24665f;
+  white-space: nowrap;
+}
+.studio-readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(295px, 1fr);
+}
+.studio-readout .matrix-panel {
+  border: 0;
+  border-radius: 0;
+}
+.studio-composition {
+  padding: 20px 24px;
+  background: #fafbfc;
+  border: 0;
+  border-left: 1px solid var(--border);
+}
+.studio-composition > header {
+  color: var(--text);
+  margin-bottom: 21px;
+}
+.studio-composition > header small {
+  display: inline;
+  margin-right: 25px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.studio-composition .composition-profile {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+}
+.composition-ring {
+  color: #274652;
+}
+.composition-row,
+.composition-row small,
+.composition-row b {
+  font-size: 12px;
+}
+.composition-row small {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+.titv-relation {
+  margin-top: 22px;
+  border-color: var(--border);
+  color: var(--text);
+  flex-wrap: wrap;
+}
+.titv-relation small {
+  display: block;
+  flex-basis: 100%;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.studio-composition .composition-export:hover {
+  color: #206a64;
+  background: #e7efee;
+}
+.matrix-note,
+.matrix-reading > div > span,
+.matrix-reading small,
+.reading-peak p {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.genomic-overview .evidence-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #f7f9fa;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+.genomic-overview .evidence-panel > header {
+  grid-column: 1 / -1;
+  padding: 15px 20px 5px;
+}
+.genomic-overview .evidence-block {
+  padding: 12px 20px 16px;
+  border-top: 0;
+  border-left: 1px solid var(--border);
+}
+.genomic-overview .evidence-block:first-of-type {
+  border-left: 0;
+}
+.evidence-title h3,
+.evidence-block p,
+.evidence-block p > span:last-child:not(.contig-token) {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.studio-recent {
+  margin-top: 18px;
+}
+.dataset-context,
+.filter-panel,
+.variant-lab > .filter-panel,
+.import-station,
+.import-panel,
+.table-heading,
+.analysis-composition-panel,
+.analysis-digest,
+.genome-scope,
+.quality-empty-panel,
+.filter-evidence,
+.variant-identity,
+.inspector-heading,
+.pagination,
+.table-scroll th {
+  background: #f2f5f6;
+  border-color: var(--border);
+}
+.table-scroll tbody tr:hover,
+.nav-open .editorial-nav a:hover {
+  background: #eef4f3;
+}
+.analysis-digest h2,
+.analysis-digest h2 strong,
+.analysis-titv span,
+.analysis-titv b,
+.analysis-titv small {
+  color: var(--text);
+}
+.report-chapter {
+  padding-block: 12px 7px;
+  border-top: 1px solid var(--border);
+  margin-top: 14px;
+}
+.report-chapter h2 {
+  margin: 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.report-chapter p {
+  color: var(--text-secondary);
+}
+.about-cover,
+.workflow-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0 20px;
+}
+.about-cover p {
+  max-width: 46em;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+.architecture-plate {
+  margin: 0;
+  max-width: 300px;
+  justify-self: end;
+}
+.architecture-plate svg {
+  display: block;
+  width: 100%;
+}
+.architecture-plate figcaption {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.workflow-spread {
+  grid-template-columns: 1fr 2fr;
+  margin-block: 16px;
+}
+.workflow-spread ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.workflow-spread li {
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+}
+.workflow-spread li span {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+.studio-skeleton .skeleton-studio-banner {
+  height: 104px;
+  background: #e7edf0;
+}
+.skeleton-studio-banner i {
+  background: #d4dee3;
+}
+@media (max-width: 850px) {
+  .workspace-header {
+    gap: 10px;
+    padding-inline: 16px;
+  }
+  .editorial-nav {
+    display: none;
+  }
+  .nav-open .editorial-nav {
+    display: grid;
+    position: absolute;
+    top: 56px;
+    inset-inline: 0;
+    gap: 0;
+    padding: 8px 16px;
+    visibility: visible;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-open .editorial-nav a {
+    min-height: 42px;
+  }
+  .nav-open:before {
+    display: none;
+  }
+  .nav-open .workspace-header {
+    z-index: 40;
+  }
+  .page-content {
+    padding: 16px 16px 0;
+  }
+  .studio-readout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-composition {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .studio-identity {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+    gap: 14px;
+  }
+  .studio-records {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .studio-records > div {
+    flex-direction: row;
+    align-items: baseline;
+  }
+  .about-cover,
+  .workflow-spread {
+    grid-template-columns: 1fr;
+  }
+  .architecture-plate {
+    justify-self: start;
+  }
+}
+@media (max-width: 560px) {
+  .genomic-overview .evidence-panel,
+  .workflow-spread ol {
+    grid-template-columns: 1fr;
+  }
+  .genomic-overview .evidence-block {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .studio-composition {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 360px) {
+  .editorial-brand span {
+    display: none;
+  }
+}
+.view-analysis .page-heading {
+  margin-bottom: 12px;
+}
+.view-analysis .dataset-context {
+  margin-bottom: 10px;
+}
+.view-analysis .filter-panel {
+  margin-bottom: 12px;
+}
+.view-analysis .analysis-digest {
+  padding-block: 9px;
+  margin-bottom: 12px;
+}
+.view-analysis .analysis-toolbar {
+  margin-top: 6px;
+}
+.view-analysis .analysis-context {
+  margin-block: 9px;
+}
+.view-analysis .report-chapter {
+  margin-top: 12px;
+  padding-block: 8px 4px;
+}
+.view-analysis .studio-analysis-composition {
+  gap: 0;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.view-analysis .studio-analysis-composition > * {
+  border: 0;
+  border-radius: 0;
+}
+.view-analysis .studio-analysis-composition > :last-child {
+  border-left: 1px solid var(--border);
+}
+@media (max-width: 850px) {
+  .view-analysis .studio-analysis-composition > :last-child {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}

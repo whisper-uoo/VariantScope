@@ -40,7 +40,6 @@ function download() {
   <section class="matrix-panel">
     <header class="studio-panel-heading">
       <div>
-        <span class="section-index">01 / SUBSTITUTION ATLAS</span>
         <h2>碱基替换图谱</h2>
       </div>
       <button

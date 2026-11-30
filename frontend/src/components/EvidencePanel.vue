@@ -13,10 +13,8 @@ const del = computed(() => groupCount(p.stats, "DELETION"));
   <aside class="evidence-panel">
     <header class="studio-panel-heading">
       <div>
-        <span class="section-index">02 / DATA PROFILE</span>
         <h2>数据特征</h2>
       </div>
-      <span class="profile-badge">当前范围</span>
     </header>
     <section class="evidence-block">
       <div class="evidence-title">
