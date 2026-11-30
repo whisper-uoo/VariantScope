@@ -3,12 +3,13 @@ import { computed, ref } from "vue";
 import type { Filters } from "../lib/domain";
 import { filterNames, typeNames } from "../lib/domain";
 import UiIcon from "./UiIcon.vue";
-const expanded = ref(window.innerWidth >= 760);
 const p = defineProps<{
   modelValue: Filters;
   applied: Filters;
   busy: boolean;
+  initiallyOpen?: boolean;
 }>();
+const expanded = ref(window.innerWidth >= 760 && p.initiallyOpen !== false);
 const emit = defineEmits<{
   "update:modelValue": [Filters];
   apply: [];

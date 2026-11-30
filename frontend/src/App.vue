@@ -352,6 +352,7 @@ onBeforeUnmount(() => {
   <div
     :class="[
       'app-shell',
+      'view-' + view,
       { 'sidebar-collapsed': sidebarCollapsed, 'nav-open': navOpen },
     ]"
   >
@@ -365,7 +366,7 @@ onBeforeUnmount(() => {
               stroke-width="1.6"
               stroke-linecap="round"
             /></svg></span
-        ><span>VariantScope<small>基因变异分析</small></span></a
+        ><span>VariantScope<small>GENOMIC STUDIO</small></span></a
       >
       <div class="nav-caption">资料库</div>
       <nav aria-label="主导航">
@@ -450,7 +451,7 @@ onBeforeUnmount(() => {
         </div>
       </header>
       <div class="page-content">
-        <header class="page-heading">
+        <header v-if="view !== 'overview' || !stats" class="page-heading">
           <div>
             <h1>{{ currentPage.label }}</h1>
             <p>{{ currentPage.description }}</p>
@@ -576,6 +577,7 @@ onBeforeUnmount(() => {
         >
         <template v-else>
           <DatasetContext
+            v-if="view !== 'overview' || !stats"
             :datasets="datasets"
             :current="current"
             :selected="selected"
@@ -608,73 +610,90 @@ onBeforeUnmount(() => {
             </button>
           </div>
           <template v-else-if="selected">
-            <FilterBar
-              v-if="view !== 'overview'"
-              v-model="draft"
-              :applied="applied"
-              :busy="busy"
-              @apply="apply"
-              @reset="reset"
-            />
             <div
-              class="analysis-results"
-              :class="{ refreshing: loading }"
-              :aria-busy="loading"
+              :class="[
+                'result-workspace',
+                { 'variant-lab': view === 'variants' },
+              ]"
             >
-              <OverviewView
-                v-if="view === 'overview' && stats"
-                :stats="stats"
-                :datasets="datasets"
-                :filtered="!!query"
-                @navigate="navigate"
-                @open="openDataset"
+              <FilterBar
+                v-if="view !== 'overview'"
+                :key="view"
+                :initially-open="view === 'variants'"
+                v-model="draft"
+                :applied="applied"
+                :busy="busy"
+                @apply="apply"
                 @reset="reset"
               />
-              <template v-else-if="view === 'variants'">
-                <div v-if="stats" class="browser-scope">
-                  <span
-                    ><strong>{{ number(stats.total) }}</strong> 条匹配记录</span
-                  ><span>{{ stats.chromosomes.length }} 个 Contig</span
-                  ><span
-                    >Ti/Tv
-                    {{ stats.titv == null ? "—" : stats.titv.toFixed(3) }}</span
-                  ><span class="muted">坐标 1-based · REF / ALT 保留原文</span>
-                </div>
-                <div
-                  class="browser-workspace"
-                  :class="{ 'has-inspector': detail }"
-                >
-                  <VariantTable
-                    :rows="rows"
-                    :total="total"
-                    :page="page"
-                    :busy="busy"
-                    :sort="sort"
-                    :direction="direction"
-                    :export-url="exportUrl"
-                    :active-id="detail?.id"
-                    @open="detail = $event"
-                    @page="
-                      page = $event;
-                      load(true);
-                    "
-                    @sort="changeSort"
-                    @direction="changeDirection"
-                  />
-                  <VariantDetail
-                    v-if="detail"
-                    :key="detail.id"
-                    :variant="detail"
-                    inline
-                    @close="detail = undefined"
-                  />
-                </div>
-              </template>
-              <AnalysisView
-                v-else-if="view === 'analysis' && stats"
-                :stats="stats"
-                @filter="chartFilter"
-              />
+              <div
+                class="analysis-results"
+                :class="{ refreshing: loading }"
+                :aria-busy="loading"
+              >
+                <OverviewView
+                  v-if="view === 'overview' && stats"
+                  :stats="stats"
+                  :datasets="datasets"
+                  :filtered="!!query"
+                  :current="current"
+                  :selected="selected"
+                  @select="choose"
+                  @navigate="navigate"
+                  @open="openDataset"
+                  @reset="reset"
+                />
+                <template v-else-if="view === 'variants'">
+                  <div v-if="stats" class="browser-scope">
+                    <span
+                      ><strong>{{ number(stats.total) }}</strong>
+                      条匹配记录</span
+                    ><span>{{ stats.chromosomes.length }} 个 Contig</span
+                    ><span
+                      >Ti/Tv
+                      {{
+                        stats.titv == null ? "—" : stats.titv.toFixed(3)
+                      }}</span
+                    ><span class="muted"
+                      >坐标 1-based · REF / ALT 保留原文</span
+                    >
+                  </div>
+                  <div
+                    class="browser-workspace"
+                    :class="{ 'has-inspector': detail }"
+                  >
+                    <VariantTable
+                      :rows="rows"
+                      :total="total"
+                      :page="page"
+                      :busy="busy"
+                      :sort="sort"
+                      :direction="direction"
+                      :export-url="exportUrl"
+                      :active-id="detail?.id"
+                      @open="detail = $event"
+                      @page="
+                        page = $event;
+                        load(true);
+                      "
+                      @sort="changeSort"
+                      @direction="changeDirection"
+                    />
+                    <VariantDetail
+                      v-if="detail"
+                      :key="detail.id"
+                      :variant="detail"
+                      inline
+                      @close="detail = undefined"
+                    />
+                  </div>
+                </template>
+                <AnalysisView
+                  v-else-if="view === 'analysis' && stats"
+                  :stats="stats"
+                  @filter="chartFilter"
+                />
+              </div>
             </div>
           </template>
         </template>

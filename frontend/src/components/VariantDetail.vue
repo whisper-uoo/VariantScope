@@ -16,7 +16,7 @@ onMounted(() => {
   if (p.inline) {
     previous = document.activeElement as HTMLElement;
     previousScroll = window.scrollY;
-    movedToInspector = window.innerWidth <= 950;
+    movedToInspector = window.innerWidth <= 1250;
     if (movedToInspector) inspector.value?.scrollIntoView?.({ block: "start" });
     inspector.value?.focus({ preventScroll: true });
     window.addEventListener("keydown", escape);

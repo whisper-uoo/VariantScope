@@ -1,0 +1,12 @@
+/** Export the rendered scientific view, preserving its source counts and labels. */
+export function downloadSvgElement(element: SVGSVGElement, filename: string) {
+  const blob = new Blob([new XMLSerializer().serializeToString(element)], {
+    type: "image/svg+xml;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

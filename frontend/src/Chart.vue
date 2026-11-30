@@ -66,7 +66,7 @@ function render() {
   const types = props.kind === "types";
   const crowded = props.data.length > 18;
   const small = w < 420;
-  const color = "#7970d8";
+  const color = "#247e78";
   const share = props.measure === "share";
   const plotValue = (v: number) =>
     share ? (total.value > 0 ? (v / total.value) * 100 : 0) : v;
@@ -78,7 +78,7 @@ function render() {
       trigger: types || single.value ? "item" : "axis",
       confine: true,
       renderMode: "richText",
-      backgroundColor: "#fafaf9",
+      backgroundColor: "#fffefa",
       borderColor: "#d4d6dc",
       borderWidth: 1,
       padding: [10, 13],
@@ -102,7 +102,7 @@ function render() {
       axisTick: { show: false },
       axisLabel: {
         fontSize: 12,
-        color: "#747b86",
+        color: "#667d87",
         margin: 12,
         interval: "auto",
         rotate: small && props.data.length > 8 ? 35 : 0,
@@ -117,7 +117,7 @@ function render() {
       splitNumber: 3,
       axisLabel: {
         fontSize: 11,
-        color: "#747b86",
+        color: "#667d87",
         formatter: (v: number) =>
           share
             ? `${number(v)}%`
@@ -127,7 +127,7 @@ function render() {
                 ? `${v / 1000}k`
                 : String(v),
       },
-      splitLine: { lineStyle: { color: "#e5e8ee", type: "solid" } },
+      splitLine: { lineStyle: { color: "#e2e9e5", type: "solid" } },
     },
     series: [
       {
@@ -143,8 +143,8 @@ function render() {
             color:
               props.title === "碱基替换"
                 ? new Set(["A>G", "G>A", "C>T", "T>C"]).has(x.label)
-                  ? "#7970d8"
-                  : "#b7b6c8"
+                  ? "#247e78"
+                  : "#8175b6"
                 : color,
           },
         })),

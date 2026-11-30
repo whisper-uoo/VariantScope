@@ -1,28 +1,56 @@
 <script setup lang="ts">
 import { ref, computed, defineAsyncComponent } from "vue";
 import type { Statistics, Filters } from "../lib/domain";
-import { orderedTypes } from "../lib/domain";
-import MetricSummary from "../components/MetricSummary.vue";
+import { number, percentage } from "../lib/domain";
+import { qualityAvailability, fraction } from "../lib/studio";
+import SubstitutionMatrix from "../components/SubstitutionMatrix.vue";
+import CompositionProfile from "../components/CompositionProfile.vue";
 const Chart = defineAsyncComponent(() => import("../Chart.vue"));
 const p = defineProps<{ stats: Statistics }>();
 const emit = defineEmits<{ filter: [keyof Filters, string] }>();
-const measure = ref<"count" | "share">("count");
-const section = ref("all");
+const measure = ref<"count" | "share">("count"),
+  section = ref("all");
+const quality = computed(() => qualityAvailability(p.stats));
+const eligible = computed(() => p.stats.transitions + p.stats.transversions);
 const positions = computed(() =>
   p.stats.positions.map((x) => ({
-    label: `${x.chromosome}:${x.bin + 1} Mb`,
+    label: `${x.chromosome}:${number(x.bin * 1e6 + 1)}–${number((x.bin + 1) * 1e6)}`,
     value: x.value,
   })),
 );
 </script>
 <template>
-  <div class="analysis-workspace">
-    <MetricSummary :stats="stats" />
+  <div class="studio-analysis">
+    <header class="analysis-digest">
+      <div>
+        <span class="section-index">EXPLORATION SCOPE</span>
+        <h2>
+          <strong class="tabular">{{ number(stats.total) }}</strong>
+          条记录的结构与质量
+        </h2>
+      </div>
+      <div class="analysis-titv">
+        <span
+          >Ti/Tv
+          <b>{{ stats.titv == null ? "—" : stats.titv.toFixed(3) }}</b></span
+        >
+        <div class="titv-track">
+          <i :style="{ width: fraction(stats.transitions, eligible) + '%' }"></i
+          ><i
+            :style="{ width: fraction(stats.transversions, eligible) + '%' }"
+          ></i>
+        </div>
+        <small
+          >Ti {{ number(stats.transitions) }} / Tv
+          {{ number(stats.transversions) }} · 仅标准 SNV</small
+        >
+      </div>
+    </header>
     <div class="analysis-toolbar">
       <div class="view-tabs" aria-label="分析主题">
         <button
           v-for="s in [
-            { id: 'all', label: '全部分布' },
+            { id: 'all', label: '关联视图' },
             { id: 'composition', label: '变异组成' },
             { id: 'quality', label: '质量与过滤' },
           ]"
@@ -53,68 +81,127 @@ const positions = computed(() =>
     <p class="analysis-context">
       {{
         measure === "share"
-          ? "占比以各图中全部记录为分母，悬停保留原始数量。"
-          : "数量为当前筛选范围内的 VCF 记录数。"
+          ? "各图按自身记录总数计算占比；替换矩阵分母仅为标准 SNV。"
+          : "使用当前已应用筛选；所有可视化共享数据范围。"
       }}
-      点击类型或 Contig 可应用筛选。
+      点击类型、Contig 或 FILTER 可继续筛选。
     </p>
-    <div v-if="section !== 'quality'" class="analysis-composition">
-      <div class="analysis-comparison">
-        <Chart
-          title="碱基替换"
-          description="12 种有向替换 · 标准双等位 SNV"
-          :data="stats.substitutions"
-          :measure="measure"
-          note="紫色：转换 · 灰紫色：颠换"
-        />
-        <Chart
-          title="变异类型"
-          description="点击分类以探索对应记录"
-          kind="types"
-          :data="orderedTypes(stats.types)"
+    <div v-if="section !== 'quality'" class="studio-analysis-composition">
+      <SubstitutionMatrix :data="stats.substitutions" :measure="measure" />
+      <section class="analysis-composition-panel">
+        <header class="studio-panel-heading">
+          <div>
+            <span class="section-index">COMPOSITION</span>
+            <h2>组成与标准 SNV 的关系</h2>
+          </div>
+        </header>
+        <CompositionProfile
+          :stats="stats"
           interactive
           @select="emit('filter', 'type', $event)"
         />
-      </div>
-      <div class="analysis-location">
-        <Chart
-          title="基因组位置"
-          description="1 Mb 非空位置箱 · 不代表覆盖深度"
-          :data="positions"
-          :measure="measure"
-          note="Contig:箱号 Mb；最多 10,000 个非空箱"
-        />
-        <Chart
-          title="染色体分布"
-          description="点击 Contig 应用筛选"
-          :data="stats.chromosomes"
-          :measure="measure"
-          interactive
-          @select="emit('filter', 'chrom', $event)"
-        />
-      </div>
+        <div class="eligibility-note">
+          <span
+            >Ti/Tv 纳入 <b>{{ number(eligible) }}</b> 条</span
+          ><span
+            >其余 <b>{{ number(stats.total - eligible) }}</b> 条不计入</span
+          >
+        </div>
+        <p>
+          仅 A/C/G/T 双等位 SNV 参与替换与 Ti/Tv。类型中的非标准 SNV
+          与其他记录保留在总量中。
+        </p>
+      </section>
     </div>
-    <div v-if="section !== 'composition'" class="analysis-quality">
+    <section v-if="section !== 'quality'" class="genome-scope">
+      <header>
+        <span class="section-index">GENOMIC SCOPE</span>
+        <h2>位置与范围</h2>
+      </header>
+      <div class="scope-contigs">
+        <button
+          v-for="x in stats.chromosomes"
+          :key="x.label"
+          @click="emit('filter', 'chrom', x.label)"
+        >
+          <span class="contig-token">{{ x.label }}</span
+          ><b>{{ number(x.value) }}</b
+          ><small>{{ percentage(x.value, stats.total) }}</small></button
+        ><span v-if="!stats.chromosomes.length" class="muted"
+          >无匹配 Contig</span
+        >
+      </div>
+      <p v-if="positions.length === 1" class="bin-evidence">
+        <span>唯一非空 1 Mb 箱</span><code>{{ positions[0].label }}</code
+        ><b>{{ number(positions[0].value) }} 条</b>
+      </p>
       <Chart
+        v-else-if="positions.length > 1"
+        title="基因组位置"
+        description="1-based 闭区间 · 1 Mb 非空箱"
+        :data="positions"
+        :measure="measure"
+        note="最多 10,000 个非空箱；计数不是覆盖深度"
+      />
+      <p class="scope-boundary">
+        {{
+          stats.chromosomes.length === 1
+            ? "仅一个 Contig，不能代表全基因组分布。"
+            : "Contig 保留文件原始命名，不自动合并。"
+        }}
+        位置箱不表示测序覆盖。
+      </p>
+    </section>
+    <div v-if="section !== 'composition'" class="studio-quality-grid">
+      <Chart
+        v-if="quality.provided > 0"
         title="质量分数"
-        description="QUAL 区间 · 缺失值单独统计"
+        description="质量区间与缺失分别统计"
         :data="stats.quality"
         :measure="measure"
-        note="[0,20)、[20,50)、[50,100)、[100,+∞) 与 Missing"
+        note="半开区间；缺失不替换为 0"
       />
+      <section v-else class="quality-empty-panel">
+        <span class="section-index">QUALITY AVAILABILITY</span>
+        <h2>{{ stats.total ? "QUAL 未提供" : "当前范围没有记录" }}</h2>
+        <p>
+          {{ number(quality.missing) }} 条缺失 · 不计算虚构的质量均值或趋势。
+        </p>
+        <div class="quality-symbol">QUAL <span>—</span></div>
+      </section>
       <Chart
+        v-if="stats.filters.length > 1"
         title="FILTER 状态"
-        description="原始过滤标签 · 未提供与 PASS 分别统计"
+        description="按原始标签分组"
         :data="stats.filters"
         :measure="measure"
         interactive
         @select="emit('filter', 'filter', $event)"
-        note="点击过滤标签以探索；“.” 不等同于 PASS"
       />
+      <section v-else class="filter-evidence">
+        <span class="section-index">FILTER STATUS</span>
+        <h2>过滤标签</h2>
+        <button
+          v-if="stats.filters.length"
+          @click="emit('filter', 'filter', stats.filters[0].label)"
+        >
+          <span>{{
+            stats.filters[0].label === "."
+              ? "未提供（.）"
+              : stats.filters[0].label
+          }}</span
+          ><strong
+            >{{ number(stats.filters[0].value) }} <small>条</small></strong
+          >
+        </button>
+        <p>
+          {{
+            stats.filters.length
+              ? "点击标签筛选；未提供不等同于 PASS。"
+              : "当前范围无过滤记录。"
+          }}
+        </p>
+      </section>
     </div>
-    <p class="analysis-footnote">
-      Ti/Tv 仅计 A/C/G/T 双等位 SNV；颠换为零时显示“—”。图表、表格与 CSV
-      使用同一筛选范围。
-    </p>
   </div>
 </template>

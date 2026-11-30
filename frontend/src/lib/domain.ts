@@ -68,10 +68,10 @@ export const typeNames: Record<string, string> = {
   UNSUPPORTED: "未分类",
 };
 export const typeColors: Record<string, string> = {
-  SNV: "#7970d8",
-  INSERTION: "#559d91",
-  DELETION: "#bf9461",
-  COMPLEX: "#9280ae",
+  SNV: "#65b9a2",
+  INSERTION: "#79a8c0",
+  DELETION: "#ba8d55",
+  COMPLEX: "#8175b6",
   UNSUPPORTED: "#92999f",
 };
 export const filterNames: Record<keyof Filters, string> = {
