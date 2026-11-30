@@ -22,7 +22,7 @@ const eligible = computed(() => p.stats.transitions + p.stats.transversions);
   <section class="dataset-studio" aria-label="数据集研究概览">
     <div class="studio-identity">
       <span class="studio-eyebrow"><i></i> Genomic Research Studio</span>
-      <h1>{{ current?.name || "数据集概览" }}</h1>
+      <h2>{{ current?.name || "数据集概览" }}</h2>
       <div class="studio-context">
         <span>{{ current?.reference_name || "参考版本未提供" }}</span
         ><span>{{ current?.samples || "无样本列" }}</span

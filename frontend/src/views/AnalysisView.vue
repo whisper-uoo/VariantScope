@@ -86,6 +86,11 @@ const positions = computed(() =>
       }}
       点击类型、Contig 或 FILTER 可继续筛选。
     </p>
+    <header v-if="section !== 'quality'" class="report-chapter">
+      <span class="folio">01 / 替换与构成</span>
+      <h2>哪些记录进入替换谱？</h2>
+      <p>用类型构成核对统计分母，再逐格查看 REF → ALT 的方向与计数。</p>
+    </header>
     <div v-if="section !== 'quality'" class="studio-analysis-composition">
       <SubstitutionMatrix :data="stats.substitutions" :measure="measure" />
       <section class="analysis-composition-panel">
@@ -115,7 +120,7 @@ const positions = computed(() =>
     </div>
     <section v-if="section !== 'quality'" class="genome-scope">
       <header>
-        <span class="section-index">GENOMIC SCOPE</span>
+        <span class="folio">02 / 基因组范围</span>
         <h2>位置与范围</h2>
       </header>
       <div class="scope-contigs">
@@ -152,6 +157,13 @@ const positions = computed(() =>
         位置箱不表示测序覆盖。
       </p>
     </section>
+    <header
+      v-if="section !== 'composition'"
+      class="report-chapter report-quality"
+    >
+      <span class="folio">03 / 记录质量</span>
+      <h2>读出质量值与过滤标签</h2>
+    </header>
     <div v-if="section !== 'composition'" class="studio-quality-grid">
       <Chart
         v-if="quality.provided > 0"
@@ -164,9 +176,7 @@ const positions = computed(() =>
       <section v-else class="quality-empty-panel">
         <span class="section-index">QUALITY AVAILABILITY</span>
         <h2>{{ stats.total ? "QUAL 未提供" : "当前范围没有记录" }}</h2>
-        <p>
-          {{ number(quality.missing) }} 条缺失 · 不计算虚构的质量均值或趋势。
-        </p>
+        <p>{{ number(quality.missing) }} 条缺失 · 无可计算的质量均值。</p>
         <div class="quality-symbol">QUAL <span>—</span></div>
       </section>
       <Chart

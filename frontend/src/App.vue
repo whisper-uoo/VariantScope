@@ -51,15 +51,15 @@ function hashPage() {
 const view = ref(hashPage());
 const importRequest = ref(0);
 const sidebarCollapsed = ref(false);
-const isNarrow = ref(window.innerWidth < 760);
+const isNarrow = ref(window.innerWidth <= 850);
 function resizeLayout() {
-  isNarrow.value = window.innerWidth < 760;
+  isNarrow.value = window.innerWidth <= 850;
   if (isNarrow.value) sidebarCollapsed.value = false;
   if (!isNarrow.value) navOpen.value = false;
 }
 const navOpen = ref(false);
 function toggleSidebar() {
-  if (window.innerWidth < 760) navOpen.value = !navOpen.value;
+  if (window.innerWidth <= 850) navOpen.value = !navOpen.value;
   else sidebarCollapsed.value = !sidebarCollapsed.value;
 }
 function closeNavigation(event: KeyboardEvent) {
@@ -356,71 +356,33 @@ onBeforeUnmount(() => {
       { 'sidebar-collapsed': sidebarCollapsed, 'nav-open': navOpen },
     ]"
   >
-    <aside class="sidebar">
-      <a class="brand" href="#overview" @click.prevent="navigate('overview')"
-        ><span class="brand-mark"
-          ><svg viewBox="0 0 28 28" fill="none">
-            <path
-              d="M5 6l9 16L23 6M9.5 6l9 16M8.5 12h11M11.5 17h5"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-            /></svg></span
-        ><span>VariantScope<small>GENOMIC STUDIO</small></span></a
-      >
-      <div class="nav-caption">资料库</div>
-      <nav aria-label="主导航">
-        <a
-          v-for="p in pages.slice(0, 4)"
-          :key="p.id"
-          :href="'#' + p.id"
-          :aria-current="view === p.id ? 'page' : undefined"
-          :class="['nav-item', p.id, { active: view === p.id }]"
-          :title="p.label"
-          @click.prevent="navigate(p.id)"
-          ><UiIcon :name="p.icon" /><span>{{ p.label }}</span
-          ><span
-            v-if="p.id === 'datasets' && datasets.length"
-            class="nav-count"
-            >{{ datasets.length }}</span
-          ></a
-        >
-      </nav>
-      <div class="nav-separator"></div>
-      <a
-        href="#about"
-        :class="['nav-item', { active: view === 'about' }]"
-        :aria-current="view === 'about' ? 'page' : undefined"
-        @click.prevent="navigate('about')"
-        ><UiIcon name="info" /><span>项目说明</span></a
-      >
-      <div class="sidebar-bottom">
-        <span class="version">VariantScope <span>v1.0</span></span>
-        <p>教学与科研数据探索</p>
-        <a
-          href="https://github.com/whisper-uoo/VariantScope"
-          target="_blank"
-          rel="noopener noreferrer"
-          >开源仓库<UiIcon name="external"
-        /></a>
-      </div>
-    </aside>
     <main class="main-content">
       <header class="workspace-header">
         <button
           class="icon-button sidebar-toggle"
           aria-label="切换侧边栏"
+          title="切换导航"
           :aria-expanded="isNarrow ? navOpen : !sidebarCollapsed"
           @click="toggleSidebar"
         >
-          <UiIcon name="sidebar" />
+          <UiIcon name="menu" />
         </button>
-        <div class="toolbar-title">
-          <span>{{ currentPage.label }}</span
-          ><small v-if="current && view !== 'datasets' && view !== 'about'">{{
-            current.name
-          }}</small>
-        </div>
+        <a
+          class="editorial-brand"
+          href="#overview"
+          @click.prevent="navigate('overview')"
+          ><span aria-hidden="true">V</span>VariantScope</a
+        >
+        <nav class="editorial-nav" aria-label="主导航">
+          <a
+            v-for="p in pages"
+            :key="p.id"
+            :href="'#' + p.id"
+            :aria-current="view === p.id ? 'page' : undefined"
+            @click.prevent="navigate(p.id)"
+            >{{ p.label }}</a
+          >
+        </nav>
         <div class="toolbar-actions">
           <button
             class="icon-button"
@@ -451,7 +413,10 @@ onBeforeUnmount(() => {
         </div>
       </header>
       <div class="page-content">
-        <header v-if="view !== 'overview' || !stats" class="page-heading">
+        <header
+          v-if="(view !== 'overview' || !stats) && view !== 'about'"
+          class="page-heading"
+        >
           <div>
             <h1>{{ currentPage.label }}</h1>
             <p>{{ currentPage.description }}</p>
@@ -502,6 +467,65 @@ onBeforeUnmount(() => {
           @remove="pendingDelete = $event"
         />
         <template v-else-if="view === 'about'">
+          <section class="about-cover">
+            <div>
+              <p class="folio">VariantScope / 项目说明</p>
+              <h1>从原始记录<br />到可复现的分析</h1>
+              <p>
+                面向软件工程与生物信息学课程的 VCF
+                工作台。每一项统计都有明确的输入范围，每一条结果都可回到文件中的原始字段。
+              </p>
+            </div>
+            <figure class="architecture-plate">
+              <svg
+                viewBox="0 0 360 204"
+                role="img"
+                aria-label="架构图，Vue 经 HTTP 调用 Spring Boot，服务从 VCF 导入并读写 MySQL"
+              >
+                <g fill="none" stroke="#83b3aa" stroke-width="1.5">
+                  <path
+                    d="M180 58v32m-6-6 6 6 6-6M180 130v28m-6-6 6 6 6-6M80 109h34m-6-6 6 6-6 6"
+                  />
+                  <rect x="115" y="18" width="130" height="40" rx="20" />
+                  <rect x="114" y="90" width="132" height="40" rx="4" />
+                  <rect x="13" y="90" width="67" height="40" rx="4" />
+                  <ellipse cx="180" cy="167" rx="62" ry="10" />
+                  <path d="M118 167v15c0 14 124 14 124 0v-15" />
+                </g>
+                <g fill="#e3f0e8" text-anchor="middle" font-size="13">
+                  <text x="180" y="43">Vue 3</text>
+                  <text x="180" y="114">Spring Boot</text>
+                  <text x="46" y="114">VCF</text>
+                  <text x="180" y="185">MySQL</text>
+                </g>
+                <text x="197" y="77" fill="#a7c8bd" font-size="10">HTTP</text>
+              </svg>
+              <figcaption>客户端请求与数据流</figcaption>
+            </figure>
+          </section>
+          <section class="workflow-spread" aria-labelledby="workflow-title">
+            <div>
+              <span class="folio">01 / 系统流程</span>
+              <h2 id="workflow-title">一份 VCF 如何进入图谱</h2>
+            </div>
+            <ol>
+              <li>
+                <b>导入</b><span>读取文件头与记录，校验字段并保留原文。</span>
+              </li>
+              <li>
+                <b>存储</b
+                ><span>Java 17 与 Spring Boot 服务分批写入 MySQL。</span>
+              </li>
+              <li>
+                <b>分析</b
+                ><span>同一筛选范围用于分页查询、指标和位置分箱。</span>
+              </li>
+              <li>
+                <b>核对</b
+                ><span>Vue 工作台联动图表、原始字段与 CSV 导出。</span>
+              </li>
+            </ol>
+          </section>
           <div class="docs-layout">
             <aside class="docs-index">
               <span>本页内容</span
@@ -519,6 +543,7 @@ onBeforeUnmount(() => {
               </p>
               <div class="about-grid">
                 <section class="documentation-panel" id="methods">
+                  <span class="folio">02 / 分析方法</span>
                   <h2>数据与计算</h2>
                   <dl class="method-list">
                     <dt>变异分类</dt>
@@ -546,6 +571,7 @@ onBeforeUnmount(() => {
                 </section>
                 <div>
                   <section class="documentation-panel" id="source">
+                    <span class="folio">03 / 数据来源</span>
                     <h2>公开示例来源</h2>
                     <p>NCBI ClinVar · GRCh38</p>
                     <p>
@@ -561,6 +587,7 @@ onBeforeUnmount(() => {
                     /></a>
                   </section>
                   <section class="documentation-panel" id="limits">
+                    <span class="folio">04 / 使用边界</span>
                     <h2>支持范围与边界</h2>
                     <ul>
                       <li>未压缩 VCF 4.x，单样本或无样本</li>
