@@ -1,0 +1,108 @@
+[
+  {
+    "page": "overview",
+    "width": 1280,
+    "scrollWidth": 1280
+  },
+  {
+    "page": "variants",
+    "width": 1280,
+    "scrollWidth": 1280
+  },
+  {
+    "page": "analysis",
+    "width": 1280,
+    "scrollWidth": 1280
+  },
+  {
+    "page": "datasets",
+    "width": 1280,
+    "scrollWidth": 1280
+  },
+  {
+    "page": "overview",
+    "width": 768,
+    "scrollWidth": 768
+  },
+  {
+    "page": "variants",
+    "width": 768,
+    "scrollWidth": 768
+  },
+  {
+    "page": "analysis",
+    "width": 768,
+    "scrollWidth": 768
+  },
+  {
+    "page": "datasets",
+    "width": 768,
+    "scrollWidth": 768
+  },
+  {
+    "page": "overview",
+    "width": 1440,
+    "height": 900,
+    "scrollWidth": 1440,
+    "heroBottom": 302.6953125,
+    "matrixBottom": 691.5859375
+  },
+  {
+    "page": "variants",
+    "width": 1440,
+    "height": 900,
+    "scrollWidth": 1440
+  },
+  {
+    "page": "analysis",
+    "width": 1440,
+    "height": 900,
+    "scrollWidth": 1440,
+    "matrixBottom": 879.1171875
+  },
+  {
+    "page": "datasets",
+    "width": 1440,
+    "height": 900,
+    "scrollWidth": 1440
+  },
+  {
+    "page": "about",
+    "width": 1440,
+    "height": 900,
+    "scrollWidth": 1440
+  },
+  {
+    "page": "overview",
+    "width": 390,
+    "height": 844,
+    "scrollWidth": 390,
+    "heroBottom": 503.53125,
+    "matrixBottom": 925.8359375
+  },
+  {
+    "page": "variants",
+    "width": 390,
+    "height": 844,
+    "scrollWidth": 390
+  },
+  {
+    "page": "analysis",
+    "width": 390,
+    "height": 844,
+    "scrollWidth": 390,
+    "matrixBottom": 1004.9375
+  },
+  {
+    "page": "datasets",
+    "width": 390,
+    "height": 844,
+    "scrollWidth": 390
+  },
+  {
+    "page": "about",
+    "width": 390,
+    "height": 844,
+    "scrollWidth": 390
+  }
+]

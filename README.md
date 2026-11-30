@@ -19,19 +19,19 @@
 
 ## 真实运行截图
 
-本轮先研究 Linear、Vercel Analytics、Seqera Platform 与 gnomAD 官方界面，再重构页面结构。保留真实后端：紧凑范围栏、指标摘要与主次图网格、目录式数据集管理、表格与并列详情检查器、数量/占比与分析主题切换。
+Genomic Research Studio 将数据集身份、真实构成与替换矩阵组成研究工作台。概览不再使用四指标加纵向图表卡片的排列；深墨蓝身份区、青绿/紫色替换语义与浅色证据表面形成独立视觉系统。矩阵与构成图可导出 SVG，其他分布图继续支持 PNG，筛选结果支持 CSV。
 
-![概览工作台](docs/screenshots/workspace/after-overview.png)
+![1440×900 概览](docs/screenshots/studio/overview-1440x900.png)
 
-![变异表格与详情检查器](docs/screenshots/workspace/after-variants.png)
+![变异记录、筛选轨与详情](docs/screenshots/studio/after-variants.png)
 
-![数据集目录](docs/screenshots/workspace/after-datasets.png)
+![统计探索与标准 SNV 关系](docs/screenshots/studio/after-analysis.png)
 
-![统计探索](docs/screenshots/workspace/after-analysis.png)
+![文件目录与导入工作区](docs/screenshots/studio/after-datasets.png)
 
-![概览前后对比](docs/screenshots/workspace/compare-overview.png)
+![概览实际前后对照](docs/screenshots/studio/compare-overview.png)
 
-研究来源、实现前方案、设计决策、五页截图与验证结果见 [工作空间重设计记录](docs/WORKSPACE-REDESIGN.md)。此前的 [原生层级方案](docs/NATIVE-REDESIGN.md) 保留为历史记录，以上截图对应当前版本。
+完整构图方案、Token、计算口径、三页前后对照与真实验收见 [Genomic Studio 设计与验收](docs/GENOMIC-STUDIO-DESIGN.md)。上一轮 [工作空间重设计](docs/WORKSPACE-REDESIGN.md) 与 [原生层级方案](docs/NATIVE-REDESIGN.md) 保留为历史记录。
 
 ## 快速运行
 
