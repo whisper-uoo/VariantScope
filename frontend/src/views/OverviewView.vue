@@ -17,6 +17,8 @@ defineEmits<{
   navigate: [string];
   open: [Dataset];
   reset: [];
+  substitution: [string, string];
+  category: [string];
   select: [number | undefined];
 }>();
 </script>
@@ -31,8 +33,13 @@ defineEmits<{
       @select="$emit('select', $event)"
       @browse="$emit('navigate', 'variants')"
       @reset="$emit('reset')"
+      @category="$emit('category', $event)"
     >
-      <SubstitutionMatrix :data="stats.substitutions" />
+      <SubstitutionMatrix
+        :data="stats.substitutions"
+        interactive
+        @select="(ref, alt) => $emit('substitution', ref, alt)"
+      />
       <template #evidence><EvidencePanel :stats="stats" /></template>
     </DatasetStudio>
     <section class="studio-recent">

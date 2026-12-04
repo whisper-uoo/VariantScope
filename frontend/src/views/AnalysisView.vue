@@ -7,7 +7,10 @@ import SubstitutionMatrix from "../components/SubstitutionMatrix.vue";
 import CompositionProfile from "../components/CompositionProfile.vue";
 const Chart = defineAsyncComponent(() => import("../Chart.vue"));
 const p = defineProps<{ stats: Statistics }>();
-const emit = defineEmits<{ filter: [keyof Filters, string] }>();
+const emit = defineEmits<{
+  filter: [keyof Filters, string];
+  substitution: [string, string];
+}>();
 const measure = ref<"count" | "share">("count"),
   section = ref("all");
 const quality = computed(() => qualityAvailability(p.stats));
@@ -92,7 +95,12 @@ const positions = computed(() =>
       <p>用类型构成核对统计分母，再逐格查看 REF → ALT 的方向与计数。</p>
     </header>
     <div v-if="section !== 'quality'" class="studio-analysis-composition">
-      <SubstitutionMatrix :data="stats.substitutions" :measure="measure" />
+      <SubstitutionMatrix
+        :data="stats.substitutions"
+        :measure="measure"
+        interactive
+        @select="(ref, alt) => emit('substitution', ref, alt)"
+      />
       <section class="analysis-composition-panel">
         <header class="studio-panel-heading">
           <div>

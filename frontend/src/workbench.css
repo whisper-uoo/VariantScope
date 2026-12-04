@@ -475,3 +475,82 @@
     border-top: 1px solid var(--border);
   }
 }
+
+/* Keep secondary labels legible at normal browser zoom. */
+.chart-heading p,
+.chart-footer,
+.matrix-note,
+.matrix-reading small,
+.reading-peak p,
+.composition-ring > div > span,
+.studio-recent h2 span,
+.studio-file-row time,
+.studio-recent-name small,
+.directory-summary p,
+.filter-foot,
+.table-heading p,
+.table-tools,
+.variant-lab .filter-grid label,
+.pagination,
+.status-badge {
+  color: #465864;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.studio-file-row,
+.variant-table td,
+.table-scroll th {
+  font-size: 13px;
+}
+.workspace-header .button,
+.editorial-nav a {
+  font-size: 13px;
+}
+.variant-table .allele {
+  max-width: 90px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.variant-inspector {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.variant-identity .allele-pair {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.variant-identity .allele-pair > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.composition-segment {
+  cursor: pointer;
+}
+.composition-row:hover,
+.composition-row:focus-visible {
+  background: #e5eeed;
+}
+.composition-ring > div {
+  pointer-events: none;
+}
+.composition-ring > div > span {
+  max-width: 79px;
+  text-align: center;
+  font-size: 11px;
+}
+.substitution-matrix g[aria-disabled="true"] {
+  cursor: default;
+}
+.directory-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 759px) {
+  .studio-file-row {
+    flex-wrap: wrap;
+  }
+  .studio-recent-name {
+    flex-basis: 70%;
+  }
+}

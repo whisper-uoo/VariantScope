@@ -50,6 +50,8 @@ export interface Filters {
   minQual: string;
   filter: string;
   variantId: string;
+  ref: string;
+  alt: string;
 }
 export const emptyFilters = (): Filters => ({
   chrom: "",
@@ -59,6 +61,8 @@ export const emptyFilters = (): Filters => ({
   minQual: "",
   filter: "",
   variantId: "",
+  ref: "",
+  alt: "",
 });
 export const typeNames: Record<string, string> = {
   SNV: "SNV",
@@ -82,6 +86,8 @@ export const filterNames: Record<keyof Filters, string> = {
   minQual: "最低 QUAL",
   filter: "FILTER",
   variantId: "变异 ID",
+  ref: "REF",
+  alt: "ALT",
 };
 export function filterQuery(f: Filters) {
   return new URLSearchParams(

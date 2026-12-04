@@ -102,7 +102,7 @@ function render() {
       axisTick: { show: false },
       axisLabel: {
         fontSize: 12,
-        color: "#667d87",
+        color: "#465864",
         margin: 12,
         interval: "auto",
         rotate: small && props.data.length > 8 ? 35 : 0,
@@ -116,8 +116,8 @@ function render() {
       max: share ? 100 : undefined,
       splitNumber: 3,
       axisLabel: {
-        fontSize: 11,
-        color: "#667d87",
+        fontSize: 12,
+        color: "#465864",
         formatter: (v: number) =>
           share
             ? `${number(v)}%`
@@ -162,7 +162,7 @@ function render() {
         borderColor: "transparent",
         fillerColor: "#cfdae8",
         backgroundColor: "#edf0f5",
-        textStyle: { fontSize: 11 },
+        textStyle: { fontSize: 12 },
       },
     ];
   if (types) {

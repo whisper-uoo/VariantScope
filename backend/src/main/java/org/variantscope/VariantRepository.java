@@ -22,7 +22,7 @@ public class VariantRepository {
     StringBuilder s = new StringBuilder(" WHERE dataset_id=?");
     List<Object> a = new ArrayList<>();
     a.add(id);
-    for (String key : List.of("chrom", "type", "filter", "variantId")) {
+    for (String key : List.of("chrom", "type", "filter", "variantId", "ref", "alt")) {
       String v = p.get(key);
       if (v != null && !v.isBlank()) {
         s.append(" AND ")

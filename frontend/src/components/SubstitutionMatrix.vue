@@ -6,9 +6,22 @@ import { bases, substitutionCells } from "../lib/studio";
 import UiIcon from "./UiIcon.vue";
 import { downloadSvgElement } from "../lib/svgExport";
 const p = withDefaults(
-  defineProps<{ data: Distribution[]; measure?: "count" | "share" }>(),
+  defineProps<{
+    data: Distribution[];
+    measure?: "count" | "share";
+    interactive?: boolean;
+  }>(),
   { measure: "count" },
 );
+const emit = defineEmits<{ select: [string, string] }>();
+function activate(cell: ReturnType<typeof substitutionCells>[number]) {
+  if (!cell.applicable) return;
+  active.value = cell.key;
+  if (p.interactive && cell.value > 0) {
+    const [ref, alt] = cell.key.split(">");
+    emit("select", ref, alt);
+  }
+}
 const cells = computed(() => substitutionCells(p.data));
 const total = computed(() => cells.value.reduce((a, x) => a + x.value, 0));
 const max = computed(() => Math.max(1, ...cells.value.map((x) => x.value)));
@@ -58,7 +71,7 @@ function download() {
         class="substitution-matrix"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 450 294"
-        role="img"
+        role="group"
         :aria-label="`标准碱基 SNV 替换矩阵，共 ${number(total)} 条。REF 为行，ALT 为列`"
         style="
           font-family:
@@ -72,7 +85,7 @@ function download() {
           REF 为行，ALT
           为列；对角线不适用。计数来自当前已应用筛选。颜色强度按数量线性变化，不折叠互补替换。
         </desc>
-        <text x="13" y="23" fill="#667d87" font-size="10">REF ↓ / ALT →</text>
+        <text x="13" y="23" fill="#465864" font-size="12">REF ↓ / ALT →</text>
         <text
           v-for="(base, i) in bases"
           :key="base + 'col'"
@@ -103,15 +116,17 @@ function download() {
           :role="x.applicable ? 'button' : undefined"
           :aria-label="
             x.applicable
-              ? `${x.key}，${number(x.value)} 条，${percentage(x.value, total)}`
+              ? `${x.key}，${number(x.value)} 条，${percentage(x.value, total)}，${x.transition ? '转换' : '颠换'}`
               : '相同碱基，不适用'
           "
-          :aria-pressed="x.applicable ? active === x.key : undefined"
+          :aria-disabled="
+            interactive && x.applicable && x.value === 0 ? true : undefined
+          "
           @mouseenter="active = x.applicable ? x.key : ''"
           @focus="active = x.key"
-          @click="active = x.key"
-          @keydown.enter.prevent="active = x.key"
-          @keydown.space.prevent="active = x.key"
+          @click="activate(x)"
+          @keydown.enter.prevent="activate(x)"
+          @keydown.space.prevent="activate(x)"
         >
           <title>
             {{
@@ -158,7 +173,7 @@ function download() {
             :fill="x.value / max > 0.65 ? '#d7f0e6' : '#247e78'"
           />
         </g>
-        <text x="60" y="281" fill="#667d87" font-size="10">
+        <text x="60" y="281" fill="#465864" font-size="12">
           {{
             measure === "share"
               ? "占比以本图标准 SNV 为分母"
@@ -175,10 +190,11 @@ function download() {
         </div>
         <div class="reading-peak" v-if="total && peak">
           <span>{{ chosen ? "当前单元格" : "最多的替换" }}</span
-          ><b class="mono">{{ (chosen || peak).key }}</b>
+          ><b class="mono">{{ (chosen || peak).key.replace(">", " → ") }}</b>
           <p>
             {{ number((chosen || peak).value) }} 条 ·
-            {{ percentage((chosen || peak).value, total) }}
+            {{ percentage((chosen || peak).value, total) }} ·
+            {{ (chosen || peak).transition ? "转换" : "颠换" }}
           </p>
         </div>
         <p v-else>当前范围没有可计入的标准 SNV。</p>
@@ -190,7 +206,11 @@ function download() {
     </div>
     <footer class="matrix-note">
       <span>强度按数量线性变化 · 不折叠互补替换</span
-      ><span>悬停 / 聚焦查看单元格</span>
+      ><span>{{
+        interactive
+          ? "悬停或聚焦查看 · 选择非零单元格浏览记录"
+          : "悬停或聚焦查看单元格"
+      }}</span>
     </footer>
   </section>
 </template>

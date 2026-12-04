@@ -12,7 +12,12 @@ const p = defineProps<{
   stats: Statistics;
   filtered: boolean;
 }>();
-defineEmits<{ select: [number | undefined]; browse: []; reset: [] }>();
+defineEmits<{
+  select: [number | undefined];
+  browse: [];
+  reset: [];
+  category: [string];
+}>();
 const indel = computed(
   () => groupCount(p.stats, "INSERTION") + groupCount(p.stats, "DELETION"),
 );
@@ -69,7 +74,11 @@ const eligible = computed(() => p.stats.transitions + p.stats.transversions);
           <span>变异构成</span
           ><small>InDel {{ percentage(indel, stats.total) }}</small>
         </header>
-        <CompositionProfile :stats="stats" />
+        <CompositionProfile
+          :stats="stats"
+          interactive
+          @select="$emit('category', $event)"
+        />
         <div class="titv-relation">
           <span
             >Ti/Tv

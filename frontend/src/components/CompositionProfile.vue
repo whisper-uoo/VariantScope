@@ -13,7 +13,8 @@ import { fraction } from "../lib/studio";
 import { downloadSvgElement } from "../lib/svgExport";
 import UiIcon from "./UiIcon.vue";
 const p = defineProps<{ stats: Statistics; interactive?: boolean }>();
-defineEmits<{ select: [string] }>();
+const emit = defineEmits<{ select: [string] }>();
+const inspected = ref("");
 const groups = computed(() => {
   let offset = 0;
   return orderedTypes(p.stats.types).map((x) => {
@@ -23,6 +24,10 @@ const groups = computed(() => {
   });
 });
 const snv = computed(() => groupCount(p.stats, "SNV"));
+const hovered = computed(() =>
+  groups.value.find(({ label }) => label === inspected.value),
+);
+const labelFor = (label: string) => typeNames[label] || label;
 const ring = ref<SVGSVGElement>();
 function download() {
   if (!ring.value) return;
@@ -103,11 +108,24 @@ function download() {
           :stroke-dasharray="`${x.share} ${100 - x.share}`"
           :stroke-dashoffset="-x.start"
           transform="rotate(-90 56 56)"
-        />
+          :class="{ 'composition-segment': interactive }"
+          @pointerenter="inspected = x.label"
+          @pointerleave="inspected = ''"
+          @click="interactive && emit('select', x.label)"
+        >
+          <title>
+            {{ labelFor(x.label) }} · {{ number(x.value) }} 条 ·
+            {{ percentage(x.value, stats.total) }}
+          </title>
+        </circle>
       </svg>
       <div>
-        <strong>{{ percentage(snv, stats.total) }}</strong
-        ><span>SNV 占比</span>
+        <strong>{{ percentage(hovered?.value ?? snv, stats.total) }}</strong>
+        <span>{{
+          hovered
+            ? `${labelFor(hovered.label)} · ${number(hovered.value)} 条`
+            : "SNV 占比"
+        }}</span>
       </div>
     </div>
     <div class="composition-list">
@@ -116,6 +134,10 @@ function download() {
         v-for="x in groups"
         :key="x.label"
         class="composition-row"
+        @pointerenter="inspected = x.label"
+        @pointerleave="inspected = ''"
+        @focus="inspected = x.label"
+        @blur="inspected = ''"
         @click="interactive && $emit('select', x.label)"
         ><span
           ><i :style="{ background: typeColors[x.label] }" />{{

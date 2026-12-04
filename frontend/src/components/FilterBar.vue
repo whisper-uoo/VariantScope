@@ -116,6 +116,15 @@ const dirty = computed(
           placeholder="精确匹配"
         />
       </label>
+      <label v-for="allele in ['ref', 'alt'] as const" :key="allele">
+        {{ allele.toUpperCase() }}
+        <input
+          :aria-label="allele.toUpperCase()"
+          :value="modelValue[allele]"
+          placeholder="精确匹配"
+          @input="update(allele, $event)"
+        />
+      </label>
       <button class="button primary" :disabled="busy">
         <UiIcon name="search" />应用筛选
       </button>

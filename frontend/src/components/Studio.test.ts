@@ -37,6 +37,19 @@ describe("genomic studio components", () => {
     expect(w.get(".matrix-reading strong").text()).toBe("3");
     w.unmount();
   });
+  it("drills into nonzero REF/ALT pairs by keyboard and leaves zero cells available for inspection", async () => {
+    const w = mount(SubstitutionMatrix, {
+      props: { data: stats.substitutions, interactive: true },
+    });
+    const zero = w.get('g[aria-label^="A>C，"]');
+    await zero.trigger("click");
+    expect(zero.attributes("aria-disabled")).toBe("true");
+    expect(w.emitted("select")).toBeUndefined();
+    await w.get('g[aria-label^="A>G，"]').trigger("keydown", { key: "Enter" });
+    expect(w.emitted("select")).toEqual([["A", "G"]]);
+    expect(w.get(".reading-peak").text()).toContain("转换");
+    w.unmount();
+  });
   it("disables empty export and does not show a fabricated peak", () => {
     const w = mount(SubstitutionMatrix, { props: { data: [] } });
     expect(w.get("button").attributes("disabled")).toBeDefined();
@@ -52,6 +65,9 @@ describe("genomic studio components", () => {
     expect(w.findAll("svg circle")[1].attributes("stroke-dasharray")).toBe(
       "75 25",
     );
+    await w.findAll("button.composition-row")[1].trigger("focus");
+    expect(w.get(".composition-ring").text()).toContain("插入 · 1 条");
+    expect(w.get(".composition-ring strong").text()).toBe("25.0%");
     await w.findAll("button.composition-row")[1].trigger("click");
     expect(w.emitted("select")).toEqual([["INSERTION"]]);
     w.unmount();

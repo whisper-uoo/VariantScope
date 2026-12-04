@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
+import {
+  ref,
+  computed,
+  nextTick,
+  onMounted,
+  onBeforeUnmount,
+  watch,
+} from "vue";
 import OverviewView from "./views/OverviewView.vue";
 import AnalysisView from "./views/AnalysisView.vue";
 import UiIcon from "./components/UiIcon.vue";
@@ -129,14 +136,18 @@ async function api(url: string, options?: RequestInit) {
   const text = await r.text();
   return text ? JSON.parse(text) : null;
 }
+function clearResults() {
+  stats.value = undefined;
+  rows.value = [];
+  total.value = 0;
+  detail.value = undefined;
+}
 async function load(onlyRows = false) {
   const gen = ++generation;
   detail.value = undefined;
   if (!selected.value || current.value?.status !== "READY") {
     loading.value = false;
-    stats.value = undefined;
-    rows.value = [];
-    total.value = 0;
+    clearResults();
     return;
   }
   loading.value = true;
@@ -173,9 +184,7 @@ async function retry() {
     await refreshList();
   } catch (e: any) {
     error.value = e.message;
-    stats.value = undefined;
-    rows.value = [];
-    total.value = 0;
+    clearResults();
   } finally {
     loading.value = false;
   }
@@ -192,10 +201,12 @@ async function refreshList() {
 }
 async function choose(id: number | undefined) {
   error.value = "";
+  success.value = "";
   selected.value = id;
-  stats.value = undefined;
-  rows.value = [];
+  clearResults();
   page.value = 0;
+  sort.value = "id";
+  direction.value = "asc";
   draft.value = emptyFilters();
   applied.value = emptyFilters();
   await load();
@@ -209,8 +220,37 @@ function reset() {
   draft.value = emptyFilters();
   apply();
 }
+function browseSelection(filters: Partial<Filters>) {
+  draft.value = { ...applied.value, ...filters };
+  navigate("variants");
+  apply();
+}
+function browseSubstitution(ref: string, alt: string) {
+  browseSelection({ type: "SNV", ref, alt });
+}
+function browseCategory(type: string) {
+  browseSelection({ type, ref: "", alt: "" });
+}
+async function focusSearch() {
+  navigate("variants");
+  await nextTick();
+  const panel = document.querySelector(".variant-lab .filter-panel");
+  const toggle = panel?.querySelector<HTMLButtonElement>(
+    "[aria-expanded=false]",
+  );
+  toggle?.click();
+  await nextTick();
+  (
+    panel?.querySelector<HTMLInputElement>('input[aria-label="变异 ID"]') ??
+    document.querySelector<HTMLSelectElement>("#active-dataset")
+  )?.focus();
+}
 function chartFilter(key: keyof Filters, v: string) {
-  draft.value = { ...applied.value, [key]: v };
+  draft.value = {
+    ...applied.value,
+    ...(key === "type" ? { ref: "", alt: "" } : {}),
+    [key]: v,
+  };
   applied.value = { ...draft.value };
   page.value = 0;
   load();
@@ -254,6 +294,9 @@ async function upload(payload: {
       xhr.send(form);
     });
     selected.value = result.id;
+    clearResults();
+    sort.value = "id";
+    direction.value = "asc";
     draft.value = emptyFilters();
     applied.value = emptyFilters();
     page.value = 0;
@@ -270,19 +313,37 @@ async function upload(payload: {
     progress.value = "";
   }
 }
-async function example() {
+async function example(kind: "clinvar" | "synthetic" = "clinvar") {
   if (busy.value) return;
   error.value = "";
+  operation.value = true;
+  success.value = "";
+  progress.value = "正在读取示例文件…";
+  const synthetic = kind === "synthetic";
   try {
-    const r = await fetch("/data/clinvar-grch38-subset.vcf");
+    const r = await fetch(
+      synthetic
+        ? "/data/synthetic-boundaries.vcf"
+        : "/data/clinvar-grch38-subset.vcf",
+    );
     if (!r.ok) throw Error("示例文件不可用");
+    const blob = await r.blob();
+    operation.value = false;
     await upload({
-      file: new File([await r.blob()], "ClinVar-GRCh38-1000.vcf"),
-      name: "ClinVar · GRCh38 公开子集",
+      file: new File(
+        [blob],
+        synthetic ? "synthetic-boundaries.vcf" : "ClinVar-GRCh38-1000.vcf",
+      ),
+      name: synthetic
+        ? "合成测试 · 多 Contig 与 QUAL"
+        : "ClinVar · GRCh38 公开子集",
       reference: "",
     });
   } catch (e: any) {
     error.value = e.message;
+  } finally {
+    operation.value = false;
+    progress.value = "";
   }
 }
 async function remove() {
@@ -386,9 +447,9 @@ onBeforeUnmount(() => {
         <div class="toolbar-actions">
           <button
             class="icon-button"
-            title="浏览变异"
-            aria-label="浏览变异"
-            @click="navigate('variants')"
+            title="搜索变异 ID"
+            aria-label="搜索变异 ID"
+            @click="focusSearch"
           >
             <UiIcon name="search" /></button
           ><button
@@ -669,6 +730,8 @@ onBeforeUnmount(() => {
                   :current="current"
                   :selected="selected"
                   @select="choose"
+                  @substitution="browseSubstitution"
+                  @category="browseCategory"
                   @navigate="navigate"
                   @open="openDataset"
                   @reset="reset"
@@ -721,6 +784,7 @@ onBeforeUnmount(() => {
                 <AnalysisView
                   v-else-if="view === 'analysis' && stats"
                   :stats="stats"
+                  @substitution="browseSubstitution"
                   @filter="chartFilter"
                 />
               </div>

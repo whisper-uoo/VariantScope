@@ -18,6 +18,12 @@ try:
  ds=upload(text);ids.append(ds['id']);assert ds['status']=='READY';assert ds['record_count']==3;assert ds['reference_name'] is None;id=ds['id']
  st=json.loads(req(f'/datasets/{id}/stats'));assert st['titv']==1.0;assert st['total']==3
  filtered=json.loads(req(f'/datasets/{id}/variants?chrom=1&start=1&end=1&type=SNV&minQual=20&filter=PASS&sort=pos&direction=desc&size=1'));assert filtered['total']==1;assert filtered['items'][0]['sample_value']=='0/1:10'
+ allele='type=SNV&ref=A&alt=G'
+ allele_stats=json.loads(req(f'/datasets/{id}/stats?{allele}'))
+ assert allele_stats['total']==1 and allele_stats['transitions']==1 and allele_stats['transversions']==0
+ assert allele_stats['substitutions']==[{'label':'A>G','value':1}]
+ assert json.loads(req(f'/datasets/{id}/variants?{allele}'))['total']==1
+ assert len(list(csv.reader(io.StringIO(req(f'/datasets/{id}/export?{allele}').decode()))))==2
  p1=json.loads(req(f'/datasets/{id}/variants?size=1&page=0'));p2=json.loads(req(f'/datasets/{id}/variants?size=1&page=1'));assert p1['items'][0]['id']!=p2['items'][0]['id']
  rows=list(csv.reader(io.StringIO(req(f'/datasets/{id}/export?chrom=1').decode())));assert len(rows)==3;assert rows[1][2]=="'=unsafe"
  assert json.loads(req(f'/datasets/{id}/reanalyze',b'',method='POST'))['total']==3
@@ -26,6 +32,6 @@ try:
  except urllib.error.HTTPError as e:assert e.code==400
  else:raise AssertionError('Duplicate accepted')
  bad=upload(text+'bad\n');ids.append(bad['id']);assert bad['status']=='FAILED';assert bad['record_count']==0;assert '行' in bad['error']
- print('PASS: import, missing reference, genotype, combined query, pagination, stats, CSV formula escaping, reanalysis, invalid sort/range/page, duplicate, malformed import, safe upload filename, deletion cleanup')
+ print('PASS: import, missing reference, genotype, exact REF/ALT across query/statistics/export, combined query, pagination, stats, CSV formula escaping, reanalysis, invalid sort/range/page, duplicate, malformed import, safe upload filename, deletion cleanup')
 finally:
  for id in ids:req(f'/datasets/{id}',method='DELETE')

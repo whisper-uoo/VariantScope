@@ -12,7 +12,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{
   upload: [{ file: File; name: string; reference: string }];
-  example: [];
+  example: ["clinvar" | "synthetic"];
   open: [Dataset];
   reanalyze: [Dataset];
   remove: [Dataset];
@@ -104,10 +104,18 @@ function submit() {
         <button
           class="button secondary"
           :disabled="busy"
-          @click="emit('example')"
+          @click="emit('example', 'clinvar')"
         >
-          导入 ClinVar 示例</button
-        ><button
+          导入 ClinVar 示例
+        </button>
+        <button
+          class="button secondary"
+          :disabled="busy"
+          @click="emit('example', 'synthetic')"
+        >
+          导入合成示例
+        </button>
+        <button
           class="button primary"
           :disabled="busy"
           :aria-expanded="importing"
