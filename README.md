@@ -21,11 +21,11 @@
 
 概览把数据集上下文、变异总量、替换矩阵、构成和数据特征组织为一个连续工作区。
 
-![概览](docs/screenshots/workbench/overview.png)
+![概览](docs/screenshots/polish/overview.png)
 
-[统计分析](docs/screenshots/workbench/analysis.png) · [变异浏览](docs/screenshots/workbench/variants.png) · [数据集管理](docs/screenshots/workbench/datasets.png) · [项目说明](docs/screenshots/workbench/about.png) · [窄屏概览](docs/screenshots/workbench/overview-mobile.png)
+[统计分析](docs/screenshots/polish/analysis.png) · [变异浏览](docs/screenshots/polish/variants.png) · [数据集管理](docs/screenshots/polish/datasets.png) · [窄屏概览](docs/screenshots/polish/overview-mobile.png) · [合成示例的多 Contig 与 QUAL](docs/screenshots/polish/analysis-synthetic.png)
 
-[上版概览](docs/screenshots/editorial/overview.png)保留作结构对照。
+[上一版工作台](docs/screenshots/workbench/overview.png)可用于对照精修前的排版。
 
 ## 快速运行
 
@@ -54,7 +54,7 @@ npm ci
 npm run dev
 ```
 
-打开 http://127.0.0.1:5173 ，进入“数据集管理”，点击“导入 ClinVar 公开示例”。后端默认 8080，Vite 把 `/api` 代理到后端；首次启动由 Flyway 自动执行 `backend/src/main/resources/db/migration/` 中的 V1、V2 迁移。已有数据库升级不删除数据，勿手动修改已执行的迁移文件。
+打开 http://127.0.0.1:5173 ，进入“数据集管理”，点击“导入 ClinVar 示例”。也可选“导入合成示例”查看 3 个 Contig 和有值的 QUAL 分布。后端默认 8080，Vite 把 `/api` 代理到后端；首次启动由 Flyway 自动执行 `backend/src/main/resources/db/migration/` 中的 V1、V2 迁移。已有数据库升级不删除数据，勿手动修改已执行的迁移文件。
 
 数据库使用非默认端口时，例如：
 
@@ -122,6 +122,13 @@ python3 scripts/benchmark.py --records 100000 --pid <后端Java进程PID> --outp
 ```
 
 后端 JUnit + H2 MySQL 模式验证核心逻辑，真实 MySQL 8 的 Flyway 和 HTTP 验收另行执行。性能脚本生成明确标记的合成数据，记录导入、查询、全量统计时间和每 100ms 采样的 Java RSS，最后删除自身创建的数据集。不依赖个人凭证或收费服务。详细数值与验证边界见 [验收记录](docs/VALIDATION.md)、[API](docs/API.md)、[数据来源](data/SOURCES.md)。
+
+## 常用操作
+
+- 概览或统计页的替换矩阵支持悬停与键盘聚焦查看 REF、ALT、数量、占比及转换／颠换。点击或按 Enter 选择非零单元格，进入变异浏览并带入 REF、ALT 与 SNV 类型。矩阵占比分母为当前范围的标准碱基 SNV 数。
+- 概览的构成图与图例可按类型进入变异浏览。统计页的类型、Contig 和 FILTER 操作在当前页更新统计。构成占比分母为当前筛选范围的全部记录。
+- 顶部搜索按钮展开变异筛选并定位到精确变异 ID。表格、统计和 CSV 共享已经应用的筛选。更换数据集会清空筛选、分页、排序、详情与旧结果。
+- [示例数据来源与使用范围](data/SOURCES.md)包含 ClinVar 固定公开切片和项目自建的合成边界样例。合成样例的 QUAL 仅供练习分箱和筛选。
 
 ## 已知限制
 

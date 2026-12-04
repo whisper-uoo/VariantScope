@@ -11,5 +11,5 @@
 - 因按文件顺序截取，本子集全部位于染色体 1，QUAL 与 FILTER 为缺失值，不能据此评价全基因组分布或样本质量。
 - 临床相关注释保留于原始 INFO 中；平台不推断、重新分类或验证这些注释，不将缺失注释解释为良性。
 
-`synthetic-boundaries.vcf` 是项目生成的明确标记为合成的单样本边界样例，涵盖 SNV、InDel、多等位、符号 ALT、复杂替换及缺失数据，不表示真实患者或真实参考基因组。
+`synthetic-boundaries.vcf` 是项目生成的明确标记为合成的单样本边界样例，涵盖 SNV、InDel、多等位、符号 ALT、复杂替换及缺失数据，不表示真实患者或真实参考基因组。项目按 MIT 许可分发该样例。数据集管理中的“导入合成示例”通过同一个 VCF 上传接口解析这份文件，共 8 条记录、3 个 Contig、6 条提供 QUAL。前端静态副本位于 `frontend/public/data/synthetic-boundaries.vcf`。
 `benchmark.py` 运行时生成的输入也是合成数据，不作为科研发现。

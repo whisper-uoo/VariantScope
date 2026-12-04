@@ -13,7 +13,7 @@
 | GET | /datasets/{id}/stats | 当前筛选的 SQL 聚合统计 |
 | GET | /datasets/{id}/export | 当前筛选结果的流式 CSV，固定导入顺序 |
 
-筛选参数：chrom、start、end、type、minQual、filter、variantId，均为 AND 组合。坐标为 1-based 闭区间；染色体、FILTER、ID 精确匹配，缺失值为 `.`。type 为 SNV/INSERTION/DELETION/COMPLEX/UNSUPPORTED。数据库默认排序规则可能不区分大小写。
+筛选参数：chrom、start、end、type、minQual、filter、variantId、ref、alt，均为 AND 组合。坐标为 1-based 闭区间；染色体、FILTER、ID、REF、ALT 按完整字段匹配，缺失值为 `.`。type 为 SNV/INSERTION/DELETION/COMPLEX/UNSUPPORTED。数据库默认排序规则可能不区分大小写。
 
 分页：page 从 0 开始，size 为 1–200；sort 仅支持 id/chrom/pos/qual，direction 为 asc/desc；同值按 id 稳定排序。QUAL 缺失排序遵循 MySQL NULL 规则。
 CSV 使用 RFC4180 双引号转义，文本以 =、+、-、@ 开头时添加单引号，降低表格公式执行风险，因而此类字段不是逐字节原样导出。
