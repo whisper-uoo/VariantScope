@@ -23,7 +23,8 @@ public class StatisticsService {
         "chromosomes",
         r.jdbc()
             .queryForList(
-                "SELECT chrom AS label,COUNT(*) AS `value` FROM variants"
+                "SELECT chrom AS label,COUNT(*) AS `value`,CAST(MIN(pos) AS CHAR(20)) AS `start`,"
+                    + " CAST(MAX(pos) AS CHAR(20)) AS `end` FROM variants"
                     + w
                     + " GROUP BY chrom,"
                     + contigKey

@@ -18,7 +18,13 @@ import VariantTable from "./components/VariantTable.vue";
 import VariantDetail from "./components/VariantDetail.vue";
 import UiDialog from "./components/UiDialog.vue";
 import DatasetManager from "./views/DatasetManager.vue";
-import type { Dataset, Statistics, Variant, Filters, PositionBin } from "./lib/domain";
+import type {
+  Dataset,
+  Statistics,
+  Variant,
+  Filters,
+  PositionBin,
+} from "./lib/domain";
 import { emptyFilters, filterQuery, number, dateTime } from "./lib/domain";
 const pages = [
   {
@@ -90,6 +96,12 @@ function documentSection(id: string) {
 function syncHash() {
   view.value = hashPage();
 }
+// Match the bundled artifact by content, independent of its display name.
+const clinvarSha =
+  "e4dd025428dec888548fca3b0936a6c015777f3a7a5363ab74dcfb09a87bc115";
+const clinvarPath = "/data/clinvar-grch38-subset.vcf";
+const clinvarName = "ClinVar · GRCh38 公开子集";
+let initialCatalogLoaded = false;
 const datasets = ref<Dataset[]>([]);
 const selected = ref<number>();
 const current = computed(() =>
@@ -190,10 +202,40 @@ async function retry() {
     loading.value = false;
   }
 }
+async function defaultExample() {
+  const response = await fetch(clinvarPath);
+  if (!response.ok) throw Error("无法读取内置 ClinVar 示例");
+  const form = new FormData();
+  form.append("file", await response.blob(), "ClinVar-GRCh38-1000.vcf");
+  form.append("name", clinvarName);
+  try {
+    const result: Dataset = await api("/datasets", {
+      method: "POST",
+      body: form,
+    });
+    if (result.status !== "READY")
+      throw Error(result.error || "ClinVar 示例导入失败");
+  } catch (error) {
+    // Another browser may have imported the same file concurrently.
+    const catalog: Dataset[] = await api("/datasets");
+    if (!catalog.some((d) => d.sha === clinvarSha && d.status === "READY"))
+      throw error;
+    return catalog;
+  }
+  return api("/datasets") as Promise<Dataset[]>;
+}
+
 async function refreshList() {
-  datasets.value = await api("/datasets");
+  let catalog: Dataset[] = await api("/datasets");
+  if (!initialCatalogLoaded && !catalog.length)
+    catalog = await defaultExample();
+  datasets.value = catalog;
+  initialCatalogLoaded = true;
   if (!selected.value || !datasets.value.some((x) => x.id === selected.value)) {
-    selected.value = datasets.value.find((x) => x.status === "READY")?.id;
+    selected.value = (
+      catalog.find((x) => x.status === "READY" && x.sha === clinvarSha) ??
+      catalog.find((x) => x.status === "READY")
+    )?.id;
     draft.value = emptyFilters();
     applied.value = emptyFilters();
     page.value = 0;
@@ -326,9 +368,7 @@ async function example(kind: "clinvar" | "synthetic" = "clinvar") {
   const synthetic = kind === "synthetic";
   try {
     const r = await fetch(
-      synthetic
-        ? "/data/synthetic-boundaries.vcf"
-        : "/data/clinvar-grch38-subset.vcf",
+      synthetic ? "/data/synthetic-boundaries.vcf" : clinvarPath,
     );
     if (!r.ok) throw Error("示例文件不可用");
     const blob = await r.blob();
@@ -338,9 +378,7 @@ async function example(kind: "clinvar" | "synthetic" = "clinvar") {
         [blob],
         synthetic ? "synthetic-boundaries.vcf" : "ClinVar-GRCh38-1000.vcf",
       ),
-      name: synthetic
-        ? "合成测试 · 多 Contig 与 QUAL"
-        : "ClinVar · GRCh38 公开子集",
+      name: synthetic ? "合成测试 · 多 Contig 与 QUAL" : clinvarName,
       reference: "",
     });
   } catch (e: any) {
@@ -738,6 +776,7 @@ onBeforeUnmount(() => {
                   @category="browseCategory"
                   @navigate="navigate"
                   @open="openDataset"
+                  @extent="browseSelection"
                   @reset="reset"
                 />
                 <template v-else-if="view === 'variants'">
@@ -814,8 +853,7 @@ onBeforeUnmount(() => {
       "
       ><div class="confirm-body">
         <p>
-          确认删除 <strong>{{ pendingDelete.name }}</strong
-          >？
+          确认删除 <strong>{{ pendingDelete.name }}</strong>？
         </p>
         <p class="muted">
           这将同时删除

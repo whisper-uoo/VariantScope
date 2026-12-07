@@ -60,6 +60,13 @@ class IntegrationTest {
     assertEquals(2, ((List<?>) s.calculate(id, Map.of()).get("chromosomes")).size());
     var stats = s.calculate(id, Map.of("chrom", "chrX", "start", "1e6", "end", "1000001"));
     assertEquals(2L, stats.get("total"));
+    var extent = (Map<?, ?>) ((List<?>) stats.get("chromosomes")).get(0);
+    assertEquals("1000000", extent.get("start"));
+    assertEquals("1000001", extent.get("end"));
+    var terminal = s.calculate(id, Map.of("start", "9223372036854775807"));
+    assertEquals(
+        "9223372036854775807",
+        ((Map<?, ?>) ((List<?>) terminal.get("chromosomes")).get(0)).get("end"));
     var bins = (List<?>) stats.get("positions");
     assertEquals(2, bins.size());
     assertEquals(0, ((Number) ((Map<?, ?>) bins.get(0)).get("bin")).intValue());

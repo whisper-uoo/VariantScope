@@ -10,7 +10,7 @@
 | DELETE | /datasets/{id} | 删除并级联清理记录 |
 | POST | /datasets/{id}/reanalyze | 从存储记录重新计算全量统计，不重新上传或修复原文件 |
 | GET | /datasets/{id}/variants | 后端分页、排序及组合筛选 |
-| GET | /datasets/{id}/stats | 当前筛选的 SQL 聚合统计 |
+| GET | /datasets/{id}/stats | 当前筛选的 SQL 聚合统计；`chromosomes` 含每个 Contig 的最小与最大 POS（`start`、`end` 为十进制字符串） |
 | GET | /datasets/{id}/export | 当前筛选结果的流式 CSV，固定导入顺序 |
 
 筛选参数：chrom、start、end、type、minQual、filter、variantId、ref、alt，均为 AND 组合。坐标为 1-based 闭区间；染色体、FILTER、ID、REF、ALT 按完整字段匹配，缺失值为 `.`。type 为 SNV/INSERTION/DELETION/COMPLEX/UNSUPPORTED。数据库默认排序规则可能不区分大小写。

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Statistics, Dataset } from "../lib/domain";
 import { number, dateTime } from "../lib/domain";
+import CoordinateReadout from "../components/CoordinateReadout.vue";
 import DatasetStudio from "../components/DatasetStudio.vue";
 import SubstitutionMatrix from "../components/SubstitutionMatrix.vue";
 import ResearchFindings from "../components/ResearchFindings.vue";
@@ -21,6 +22,7 @@ defineEmits<{
   substitution: [string, string];
   category: [string];
   select: [number | undefined];
+  extent: [{ chrom: string; start: string; end: string }];
 }>();
 </script>
 <template>
@@ -49,10 +51,13 @@ defineEmits<{
           interactive
           @select="(ref, alt) => $emit('substitution', ref, alt)"
         />
-        <ResearchFindings
-          :stats="stats"
-          @category="$emit('category', $event)"
-        />
+        <div class="overview-readouts">
+          <ResearchFindings
+            :stats="stats"
+            @category="$emit('category', $event)"
+          />
+          <CoordinateReadout :stats="stats" @select="$emit('extent', $event)" />
+        </div>
       </div>
     </section>
     <section

@@ -71,6 +71,66 @@ async function start() {
   await flushPromises();
   return wrapper;
 }
+describe("bundled ClinVar startup", () => {
+  const clinvar = {
+    ...dataset(1),
+    sha: "e4dd025428dec888548fca3b0936a6c015777f3a7a5363ab74dcfb09a87bc115",
+  };
+
+  it("imports the bundled file through the normal upload API when the catalog is empty", async () => {
+    let catalog: ReturnType<typeof dataset>[] = [];
+    vi.mocked(fetch).mockImplementation(async (input, options) => {
+      const url = String(input);
+      if (url.endsWith(".vcf"))
+        return {
+          ok: true,
+          blob: async () => new Blob(["fixture"]),
+        } as Response;
+      if (url.endsWith("/datasets") && options?.method === "POST") {
+        const file = (options.body as FormData).get("file") as File;
+        expect(file.name).toBe("ClinVar-GRCh38-1000.vcf");
+        catalog = [clinvar];
+      }
+      const body =
+        options?.method === "POST"
+          ? clinvar
+          : url.endsWith("/datasets")
+            ? catalog
+            : url.includes("/stats")
+              ? stats
+              : { total: 2, items: [variant] };
+      return { ok: true, text: async () => JSON.stringify(body) } as Response;
+    });
+    await start();
+    expect(wrapper.get("#active-dataset").element).toHaveProperty("value", "1");
+    expect(location.hash).toBe("#variants");
+    expect(
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(([, options]) => options?.method === "POST"),
+    ).toHaveLength(1);
+  });
+
+  it("prefers the existing ClinVar artifact even when a newer dataset is listed first", async () => {
+    vi.mocked(fetch).mockImplementation(async (input) => {
+      const url = String(input);
+      const body = url.endsWith("/datasets")
+        ? [dataset(2), clinvar]
+        : url.includes("/stats")
+          ? stats
+          : { total: 2, items: [variant] };
+      return { ok: true, text: async () => JSON.stringify(body) } as Response;
+    });
+    await start();
+    expect(wrapper.get("#active-dataset").element).toHaveProperty("value", "1");
+    expect(
+      vi
+        .mocked(fetch)
+        .mock.calls.some(([, options]) => options?.method === "POST"),
+    ).toBe(false);
+  });
+});
+
 describe("analysis scope regression", () => {
   it("does not change export or displayed scope until draft filters are applied", async () => {
     await start();

@@ -15,15 +15,15 @@
 - 后端组合筛选、稳定排序和分页；详情包含原始坐标、REF/ALT、QUAL、FILTER、INFO 与 GT。
 - 数据集查看、删除及从已存储记录重新计算统计；筛选结果流式 CSV，图表 PNG 导出。
 - 概览、数据集管理、变异浏览、统计分析、项目说明五个页面；空/加载/错误状态、上传进度、删除确认和响应式布局。
-- 真实 ClinVar GRCh38 公开示例可一键导入，不依赖 API 密钥；另有明确标记的合成边界样例。
+- 首次打开且目录为空时自动解析并展示内置的真实 ClinVar GRCh38 公开示例；另有明确标记的 8 条合成边界记录。两者均无需 API 密钥。
 
 ## 真实运行截图
 
-概览把数据集上下文、变异总量、替换矩阵、构成和数据特征组织为一个连续工作区。
+概览将碱基替换矩阵作为主图，右侧对照变异构成、Ti/Tv 和观测坐标。坐标条按 Contig 绘制当前筛选范围内的实际最小与最大 POS，点击可浏览这个区间。每条横轴独立依据其首末 1 Mb 箱定标，范围线不表示区间内的密度、覆盖深度或完整染色体长度。
 
-![概览](docs/screenshots/research/overview.png)
+![默认 ClinVar 概览](docs/screenshots/course/clinvar.png)
 
-[统计分析](docs/screenshots/research/analysis.png) · [变异浏览](docs/screenshots/polish/variants.png) · [数据集管理](docs/screenshots/polish/datasets.png) · [窄屏概览](docs/screenshots/research/overview-mobile.png) · [位置轨道（合成边界测试）](docs/screenshots/research/position.png)
+[统计分析](docs/screenshots/research/analysis.png) · [变异浏览](docs/screenshots/polish/variants.png) · [数据集管理](docs/screenshots/polish/datasets.png) · [窄屏概览](docs/screenshots/course/mobile.png) · [8 条合成示例](docs/screenshots/course/synthetic.png) · [位置轨道（合成边界测试）](docs/screenshots/research/position.png)
 
 [上一版工作台](docs/screenshots/workbench/overview.png)可用于对照精修前的排版。
 
@@ -54,7 +54,7 @@ npm ci
 npm run dev
 ```
 
-打开 http://127.0.0.1:5173 ，进入“数据集管理”，点击“导入 ClinVar 示例”。也可选“导入合成示例”查看 3 个 Contig 和有值的 QUAL 分布。后端默认 8080，Vite 把 `/api` 代理到后端；首次启动由 Flyway 自动执行 `backend/src/main/resources/db/migration/` 中的 V1、V2 迁移。已有数据库升级不删除数据，勿手动修改已执行的迁移文件。
+打开 http://127.0.0.1:5173 。首次打开空目录时，网页会通过常规 VCF 上传接口导入仓库内置的 ClinVar 示例。在已有目录中，默认优先选择已经就绪且文件哈希与内置 ClinVar 一致的条目。若现有目录没有该示例，可在“数据集管理”手动导入。也可在该页点击“导入合成示例”，查看 8 条记录、3 个 Contig 和 6 条有 QUAL 的记录。后端默认 8080，Vite 把 `/api` 代理到后端；首次启动由 Flyway 自动执行 `backend/src/main/resources/db/migration/` 中的 V1、V2 迁移。已有数据库升级不删除数据，勿手动修改已执行的迁移文件。
 
 数据库使用非默认端口时，例如：
 

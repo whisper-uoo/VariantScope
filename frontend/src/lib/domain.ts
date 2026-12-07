@@ -1,6 +1,7 @@
 export interface Dataset {
   id: number;
   name: string;
+  sha?: string;
   status: string;
   record_count: number;
   reference_name: string | null;
@@ -20,7 +21,7 @@ export interface PositionBin {
 }
 export interface Statistics {
   total: number;
-  chromosomes: Distribution[];
+  chromosomes: (Distribution & { start?: string; end?: string })[];
   types: Distribution[];
   filters: Distribution[];
   quality: Distribution[];
