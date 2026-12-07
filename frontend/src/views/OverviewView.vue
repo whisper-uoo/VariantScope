@@ -3,6 +3,7 @@ import type { Statistics, Dataset } from "../lib/domain";
 import { number, dateTime } from "../lib/domain";
 import DatasetStudio from "../components/DatasetStudio.vue";
 import SubstitutionMatrix from "../components/SubstitutionMatrix.vue";
+import ResearchFindings from "../components/ResearchFindings.vue";
 import EvidencePanel from "../components/EvidencePanel.vue";
 import StatusBadge from "../components/StatusBadge.vue";
 import UiIcon from "../components/UiIcon.vue";
@@ -33,15 +34,37 @@ defineEmits<{
       @select="$emit('select', $event)"
       @browse="$emit('navigate', 'variants')"
       @reset="$emit('reset')"
-      @category="$emit('category', $event)"
+    />
+    <section class="research-chapter" aria-labelledby="overview-spectrum">
+      <header class="research-heading">
+        <span class="research-index" aria-hidden="true">01</span>
+        <div>
+          <h2 id="overview-spectrum">替换与构成</h2>
+          <p>按 REF → ALT 阅读标准 SNV，再与当前范围的变异类型对照。</p>
+        </div>
+      </header>
+      <div class="research-spread">
+        <SubstitutionMatrix
+          :data="stats.substitutions"
+          interactive
+          @select="(ref, alt) => $emit('substitution', ref, alt)"
+        />
+        <ResearchFindings
+          :stats="stats"
+          @category="$emit('category', $event)"
+        />
+      </div>
+    </section>
+    <section
+      class="research-chapter overview-evidence"
+      aria-labelledby="overview-evidence"
     >
-      <SubstitutionMatrix
-        :data="stats.substitutions"
-        interactive
-        @select="(ref, alt) => $emit('substitution', ref, alt)"
-      />
-      <template #evidence><EvidencePanel :stats="stats" /></template>
-    </DatasetStudio>
+      <header class="research-heading">
+        <span class="research-index" aria-hidden="true">02</span>
+        <h2 id="overview-evidence">数据特征</h2>
+      </header>
+      <EvidencePanel :stats="stats" />
+    </section>
     <section class="studio-recent">
       <header>
         <h2>

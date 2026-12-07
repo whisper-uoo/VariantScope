@@ -45,8 +45,10 @@ function fill(x: ReturnType<typeof substitutionCells>[number]) {
   return `rgb(${start.map((v, i) => Math.round(v + (end[i] - v) * f)).join(",")})`;
 }
 function download() {
-  if (svg.value)
-    downloadSvgElement(svg.value, "VariantScope-substitution-matrix.svg");
+  if (!svg.value) return;
+  const exported = svg.value.cloneNode(true) as SVGSVGElement;
+  exported.style.background = "#fffefa";
+  downloadSvgElement(exported, "VariantScope-substitution-matrix.svg");
 }
 </script>
 <template>
@@ -77,7 +79,6 @@ function download() {
           font-family:
             -apple-system, BlinkMacSystemFont, &quot;PingFang SC&quot;,
             sans-serif;
-          background: #fffefa;
         "
       >
         <title>VariantScope · 标准碱基双等位 SNV 替换矩阵</title>

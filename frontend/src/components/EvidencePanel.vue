@@ -11,11 +11,6 @@ const del = computed(() => groupCount(p.stats, "DELETION"));
 </script>
 <template>
   <aside class="evidence-panel">
-    <header class="studio-panel-heading">
-      <div>
-        <h2>数据特征</h2>
-      </div>
-    </header>
     <section class="evidence-block">
       <div class="evidence-title">
         <h3>插入与缺失</h3>

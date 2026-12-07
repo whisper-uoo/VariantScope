@@ -17,8 +17,20 @@ public class StatisticsService {
     Object[] a = q.args().toArray();
     Map<String, Object> out = new LinkedHashMap<>();
     out.put("total", r.jdbc().queryForObject("SELECT COUNT(*) FROM variants" + w, Long.class, a));
-    for (var e :
-        Map.of("chromosomes", "chrom", "types", "type", "filters", "filter_value").entrySet())
+    // Preserve contig spelling even when the database collation ignores case.
+    String contigKey = "CAST(chrom AS BINARY(400))";
+    out.put(
+        "chromosomes",
+        r.jdbc()
+            .queryForList(
+                "SELECT chrom AS label,COUNT(*) AS `value` FROM variants"
+                    + w
+                    + " GROUP BY chrom,"
+                    + contigKey
+                    + " ORDER BY "
+                    + contigKey,
+                a));
+    for (var e : Map.of("types", "type", "filters", "filter_value").entrySet())
       out.put(
           e.getKey(),
           r.jdbc()
@@ -50,14 +62,24 @@ public class StatisticsService {
                     + w
                     + " GROUP BY label ORDER BY label",
                 a));
+    // Remove the remainder before division to keep the 1 Mb boundary exact.
+    String bin = "(pos-1-MOD(pos-1,1000000))/1000000";
     out.put(
         "positions",
         r.jdbc()
             .queryForList(
-                "SELECT chrom AS chromosome,FLOOR((pos-1)/1000000) AS bin,COUNT(*) AS `value` FROM"
+                "SELECT chrom AS chromosome,"
+                    + bin
+                    + " AS bin,COUNT(*) AS `value` FROM"
                     + " variants"
                     + w
-                    + " GROUP BY chrom,FLOOR((pos-1)/1000000) ORDER BY chrom,bin LIMIT 10000",
+                    + " GROUP BY chrom,"
+                    + contigKey
+                    + ","
+                    + bin
+                    + " ORDER BY "
+                    + contigKey
+                    + ",bin LIMIT 10000",
                 a));
     var subs = (List<Map<String, Object>>) out.get("substitutions");
     long ti = 0, tv = 0;

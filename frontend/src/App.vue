@@ -7,6 +7,7 @@ import {
   onBeforeUnmount,
   watch,
 } from "vue";
+import { positionFilters } from "./lib/positions";
 import OverviewView from "./views/OverviewView.vue";
 import AnalysisView from "./views/AnalysisView.vue";
 import UiIcon from "./components/UiIcon.vue";
@@ -17,7 +18,7 @@ import VariantTable from "./components/VariantTable.vue";
 import VariantDetail from "./components/VariantDetail.vue";
 import UiDialog from "./components/UiDialog.vue";
 import DatasetManager from "./views/DatasetManager.vue";
-import type { Dataset, Statistics, Variant, Filters } from "./lib/domain";
+import type { Dataset, Statistics, Variant, Filters, PositionBin } from "./lib/domain";
 import { emptyFilters, filterQuery, number, dateTime } from "./lib/domain";
 const pages = [
   {
@@ -224,6 +225,9 @@ function browseSelection(filters: Partial<Filters>) {
   draft.value = { ...applied.value, ...filters };
   navigate("variants");
   apply();
+}
+function browsePosition(position: PositionBin) {
+  browseSelection(positionFilters(position, applied.value));
 }
 function browseSubstitution(ref: string, alt: string) {
   browseSelection({ type: "SNV", ref, alt });
@@ -783,9 +787,12 @@ onBeforeUnmount(() => {
                 </template>
                 <AnalysisView
                   v-else-if="view === 'analysis' && stats"
+                  :key="selected"
                   :stats="stats"
+                  :reference="current?.reference_name"
                   @substitution="browseSubstitution"
                   @filter="chartFilter"
+                  @position="browsePosition"
                 />
               </div>
             </div>

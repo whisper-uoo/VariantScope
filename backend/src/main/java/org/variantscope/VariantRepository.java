@@ -1,5 +1,6 @@
 package org.variantscope;
 
+import java.math.BigDecimal;
 import java.util.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -30,35 +31,47 @@ public class VariantRepository {
                 Map.of("filter", "filter_value", "variantId", "variant_id").getOrDefault(key, key))
             .append("=?");
         a.add(v);
-      }
-    }
-    for (String key : List.of("start", "end", "minQual")) {
-      String v = p.get(key);
-      if (v != null && !v.isBlank()) {
-        double n;
-        try {
-          n = Double.parseDouble(v);
-        } catch (Exception e) {
-          throw new IllegalArgumentException("非法数值筛选");
+        if (key.equals("chrom")) {
+          s.append(" AND CAST(chrom AS BINARY(400))=CAST(? AS BINARY(400))");
+          a.add(v);
         }
-        if (!Double.isFinite(n)
-            || n < 0
-            || (!key.equals("minQual") && (n != Math.floor(n) || n > Long.MAX_VALUE)))
-          throw new IllegalArgumentException("筛选范围非法");
-        s.append(
-            key.equals("start")
-                ? " AND pos>=?"
-                : key.equals("end") ? " AND pos<=?" : " AND qual>=?");
-        a.add(n);
       }
     }
-    if (p.containsKey("start")
-        && p.containsKey("end")
-        && !p.get("start").isBlank()
-        && !p.get("end").isBlank()
-        && Double.parseDouble(p.get("start")) > Double.parseDouble(p.get("end")))
-      throw new IllegalArgumentException("起点不能超过终点");
+    Long start = coordinate(p.get("start"));
+    Long end = coordinate(p.get("end"));
+    if (start != null && end != null && start > end) throw new IllegalArgumentException("起点不能超过终点");
+    if (start != null) {
+      s.append(" AND pos>=?");
+      a.add(start);
+    }
+    if (end != null) {
+      s.append(" AND pos<=?");
+      a.add(end);
+    }
+    String qual = p.get("minQual");
+    if (qual != null && !qual.isBlank()) {
+      double minimum;
+      try {
+        minimum = Double.parseDouble(qual);
+      } catch (NumberFormatException e) {
+        throw new IllegalArgumentException("非法数值筛选");
+      }
+      if (!Double.isFinite(minimum) || minimum < 0) throw new IllegalArgumentException("筛选范围非法");
+      s.append(" AND qual>=?");
+      a.add(minimum);
+    }
     return new Query(s.toString(), a);
+  }
+
+  private static Long coordinate(String value) {
+    if (value == null || value.isBlank()) return null;
+    try {
+      long position = new BigDecimal(value.trim()).longValueExact();
+      if (position >= 0) return position;
+    } catch (NumberFormatException | ArithmeticException e) {
+      throw new IllegalArgumentException("非法坐标筛选");
+    }
+    throw new IllegalArgumentException("筛选范围非法");
   }
 
   public void insert(long id, List<VcfParser.Variant> rows, List<Long> lines) {

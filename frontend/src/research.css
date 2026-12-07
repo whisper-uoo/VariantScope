@@ -1,0 +1,243 @@
+/* Shared layout for the overview and the analytical report. */
+.research-context.studio-identity {
+  padding: 10px 0 3px;
+  border-bottom: 0;
+}
+
+.research-chapter {
+  margin-block: 22px 30px;
+}
+
+.research-heading {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 13px;
+  align-items: baseline;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+  margin-bottom: 17px;
+}
+
+.research-index {
+  font: 600 13px var(--font-mono);
+  color: #24665f;
+  border-top: 2px solid #247e78;
+  padding-top: 13px;
+  margin-top: -16px;
+}
+
+.research-heading h2 {
+  margin: 0;
+  font: 600 20px/1.35 var(--font-ui);
+}
+
+.research-heading p,
+.position-note,
+.research-findings small {
+  margin: 5px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.research-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+
+.research-spread .matrix-panel {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.research-spread .studio-panel-heading {
+  padding: 0 0 8px;
+}
+
+.research-spread .matrix-body {
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(104px, 20%);
+}
+
+.research-spread .substitution-matrix {
+  height: auto;
+  max-height: 350px;
+}
+
+.research-spread .matrix-note {
+  padding: 11px 0 0;
+}
+
+.research-findings {
+  min-width: 0;
+  margin-top: 2px;
+  padding: 16px 18px;
+  background: #edf3f3;
+  border-top: 2px solid #b3c8c6;
+}
+
+.research-findings header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 30px;
+}
+
+.research-findings .composition-export {
+  top: -35px;
+}
+
+.research-findings h3 {
+  margin: 0;
+  font: 600 15px/1.4 var(--font-ui);
+}
+
+.research-findings .composition-profile {
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.research-findings .titv-relation {
+  margin-top: 14px;
+}
+
+.genomic-overview .overview-evidence .evidence-panel {
+  background: transparent;
+  border-top: 0;
+}
+
+.overview-evidence .evidence-block:first-of-type {
+  padding-inline-start: 0;
+}
+
+.research-quality.studio-quality-grid {
+  gap: clamp(18px, 3vw, 42px);
+  margin-top: 0;
+}
+
+.research-quality > .chart-panel,
+.research-quality > .filter-evidence,
+.research-quality > .quality-empty-panel {
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.position-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 245px) minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px;
+  background: #edf3f3;
+}
+
+.position-scope,
+.position-figure {
+  min-width: 0;
+}
+
+.position-scope {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 8px;
+}
+
+.position-layout select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.position-selection,
+.position-selection label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 13px;
+}
+
+.position-selection > span,
+.position-axis {
+  overflow-wrap: anywhere;
+}
+
+.position-track {
+  display: block;
+  width: 100%;
+  height: 48px;
+  color: #768f91;
+}
+
+.position-track g {
+  cursor: pointer;
+}
+
+.position-track rect:not([fill]) {
+  fill: #659e99;
+}
+
+.position-track g:hover rect:not([fill]),
+.position-track rect.selected-bin {
+  fill: #24665f;
+}
+
+.position-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 3px 0 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.position-distribution {
+  margin-top: 12px;
+}
+
+.position-distribution > summary {
+  color: #24665f;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.position-distribution .chart-panel {
+  margin-top: 10px;
+}
+
+@media (max-width: 850px) {
+  .research-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .research-heading {
+    grid-template-columns: 29px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .research-spread .matrix-body,
+  .position-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .research-spread .matrix-reading {
+    padding: 10px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .overview-evidence .evidence-block {
+    padding-inline: 0;
+  }
+}

@@ -48,6 +48,26 @@ class IntegrationTest {
   }
 
   @Test
+  void positionBinsPreserveBoundariesAndContigSpelling() throws Exception {
+    var ds =
+        upload(
+            header
+                + "chrX\t1000000\t.\tA\tG\t30\tPASS\t.\n"
+                + "chrX\t1000001\t.\tA\tG\t30\tPASS\t.\n"
+                + "chrx\t1000000\t.\tA\tG\t30\tPASS\t.\n"
+                + "chrX\t9223372036854775807\t.\tA\tG\t30\tPASS\t.\n");
+    long id = ((Number) ds.get("id")).longValue();
+    assertEquals(2, ((List<?>) s.calculate(id, Map.of()).get("chromosomes")).size());
+    var stats = s.calculate(id, Map.of("chrom", "chrX", "start", "1e6", "end", "1000001"));
+    assertEquals(2L, stats.get("total"));
+    var bins = (List<?>) stats.get("positions");
+    assertEquals(2, bins.size());
+    assertEquals(0, ((Number) ((Map<?, ?>) bins.get(0)).get("bin")).intValue());
+    assertEquals(1, ((Number) ((Map<?, ?>) bins.get(1)).get("bin")).intValue());
+    assertEquals(1L, s.calculate(id, Map.of("start", "9223372036854775807")).get("total"));
+  }
+
+  @Test
   void failureRollsBackBatches() throws Exception {
     var ds = upload(header + "1\t1\t.\tA\tG\t30\tPASS\t.\n".repeat(501) + "invalid\n");
     assertEquals("FAILED", ds.get("status"));

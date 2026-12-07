@@ -21,9 +21,9 @@
 
 概览把数据集上下文、变异总量、替换矩阵、构成和数据特征组织为一个连续工作区。
 
-![概览](docs/screenshots/polish/overview.png)
+![概览](docs/screenshots/research/overview.png)
 
-[统计分析](docs/screenshots/polish/analysis.png) · [变异浏览](docs/screenshots/polish/variants.png) · [数据集管理](docs/screenshots/polish/datasets.png) · [窄屏概览](docs/screenshots/polish/overview-mobile.png) · [合成示例的多 Contig 与 QUAL](docs/screenshots/polish/analysis-synthetic.png)
+[统计分析](docs/screenshots/research/analysis.png) · [变异浏览](docs/screenshots/polish/variants.png) · [数据集管理](docs/screenshots/polish/datasets.png) · [窄屏概览](docs/screenshots/research/overview-mobile.png) · [位置轨道（合成边界测试）](docs/screenshots/research/position.png)
 
 [上一版工作台](docs/screenshots/workbench/overview.png)可用于对照精修前的排版。
 
@@ -89,7 +89,7 @@ MySQL 数据保存在命名卷中，网页 http://127.0.0.1:5173 。后端 Docke
 | QUAL | [0,20)、[20,50)、[50,100)、[100,+∞)；缺失单列 Missing |
 | FILTER | 原始字符串分组；PASS、`.`、多标签组合保持不同类别 |
 | 染色体 | 按原始 CHROM 精确值分组，chr1 与 1 不自动合并 |
-| 位置分布 | 1-based 坐标，以 floor((POS−1)/1,000,000) 分箱；非空箱最多 10,000 个，超出时截取按染色体及位置排序的前部 |
+| 位置分布 | 按 VCF 原始 Contig 和 1-based 闭区间统计。每 1 Mb 一个箱，最多返回按 Contig 和位置排序的 10,000 个非空箱。位置箱绘制记录数，点击后浏览对应区间，并保留已有筛选的交集。参考基因组只显示已提供的值，不推断覆盖或转换坐标。 |
 
 所有图表和摘要都使用当前数据集与已应用的筛选条件。点击染色体和类型图会进入对应的变异筛选。CSV 采用固定导入顺序，导出范围与筛选一致。
 

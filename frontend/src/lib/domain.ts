@@ -13,6 +13,11 @@ export interface Distribution {
   label: string;
   value: number;
 }
+export interface PositionBin {
+  chromosome: string;
+  bin: number;
+  value: number;
+}
 export interface Statistics {
   total: number;
   chromosomes: Distribution[];
@@ -20,7 +25,7 @@ export interface Statistics {
   filters: Distribution[];
   quality: Distribution[];
   substitutions: Distribution[];
-  positions: { chromosome: string; bin: number; value: number }[];
+  positions: PositionBin[];
   transitions: number;
   transversions: number;
   titv: number | null;
