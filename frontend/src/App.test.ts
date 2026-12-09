@@ -252,6 +252,31 @@ describe("request lifetime and recovery", () => {
   });
 });
 
+describe("workspace entry navigation", () => {
+  it("keeps the applied scope through both entry actions and mounts detailed analysis on its own page", async () => {
+    await start();
+    await wrapper.get('input[aria-label="染色体"]').setValue("1");
+    await wrapper.get(".filter-grid").trigger("submit");
+    await flushPromises();
+    await wrapper.get('a[href="#overview"].editorial-brand').trigger("click");
+    const entry = wrapper.get(".workspace-entry");
+    expect(entry.findAll(".coordinate-readout")).toHaveLength(1);
+    expect(entry.find(".matrix-panel").exists()).toBe(false);
+    expect(entry.find(".quality-empty-panel").exists()).toBe(false);
+    await entry.get(".workspace-actions .secondary").trigger("click");
+    expect(location.hash).toBe("#analysis");
+    expect(wrapper.find(".matrix-panel").exists()).toBe(true);
+    expect(wrapper.find(".position-layout").exists()).toBe(true);
+    expect(wrapper.find(".quality-empty-panel").exists()).toBe(true);
+    await wrapper.get('a[href="#overview"].editorial-brand').trigger("click");
+    await wrapper.get(".workspace-actions .primary").trigger("click");
+    expect(location.hash).toBe("#variants");
+    expect(wrapper.get('a[href*="/export"]').attributes("href")).toContain(
+      "chrom=1",
+    );
+  });
+});
+
 describe("desktop workspace controls", () => {
   it("collapses navigation without losing the current dataset or query", async () => {
     await start();

@@ -3,7 +3,7 @@ import { computed } from "vue";
 import { number, type Statistics } from "../lib/domain";
 import { positionBounds } from "../lib/positions";
 
-const props = defineProps<{ stats: Statistics }>();
+const props = defineProps<{ stats: Statistics; heading?: "h2" | "h3" }>();
 const emit = defineEmits<{
   select: [{ chrom: string; start: string; end: string }];
 }>();
@@ -36,13 +36,11 @@ const extents = computed(() =>
 </script>
 
 <template>
-  <section
-    v-if="extents.length"
-    class="coordinate-readout"
-    aria-labelledby="overview-coordinates"
-  >
+  <section class="coordinate-readout" aria-labelledby="observed-coordinates">
     <header>
-      <h3 id="overview-coordinates">观测坐标</h3>
+      <component :is="heading ?? 'h3'" id="observed-coordinates"
+        >观测坐标</component
+      >
       <span v-if="extents.length > 3">记录最多的 3 个 Contig</span>
       <span v-else>{{ extents.length }} 个 Contig</span>
     </header>
@@ -63,6 +61,9 @@ const extents = computed(() =>
         ></i>
       </span>
     </button>
-    <p>各行独立按 1 Mb 边界定标，色线标记首末位点范围。</p>
+    <p v-if="extents.length">
+      各行独立按 1 Mb 边界定标，色线标记首末位点范围。
+    </p>
+    <p v-else>当前范围没有可展示的观测坐标。</p>
   </section>
 </template>

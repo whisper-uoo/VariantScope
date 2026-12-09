@@ -7,12 +7,9 @@ defineProps<{ studio?: boolean }>();
     aria-label="正在加载数据"
     aria-busy="true"
   >
-    <template v-if="studio"
-      ><div class="skeleton-studio-banner"><i></i><i></i><i></i></div>
-      <div class="skeleton-studio-bench">
-        <div><i v-for="n in 16" :key="n"></i></div>
-        <aside><i></i><i></i><i></i></aside></div
-    ></template>
+    <div v-if="studio" class="workspace-entry skeleton-summary">
+      <i></i><i></i><i></i>
+    </div>
     <template v-else
       ><div class="skeleton-summary"><i></i><i></i><i></i></div>
       <div class="skeleton-plots">

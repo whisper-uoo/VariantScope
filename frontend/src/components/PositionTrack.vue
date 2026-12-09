@@ -4,13 +4,18 @@ import type { PositionBin, Statistics } from "../lib/domain";
 import { number, percentage } from "../lib/domain";
 import { positionBounds, positionLabel } from "../lib/positions";
 
+import CoordinateReadout from "./CoordinateReadout.vue";
 const Chart = defineAsyncComponent(() => import("../Chart.vue"));
 const props = defineProps<{
   stats: Statistics;
   reference?: string | null;
   measure: "count" | "share";
 }>();
-const emit = defineEmits<{ select: [PositionBin]; contig: [string] }>();
+const emit = defineEmits<{
+  select: [PositionBin];
+  contig: [string];
+  extent: [{ chrom: string; start: string; end: string }];
+}>();
 
 const selectedContig = ref<string>();
 const selectedBin = ref<number>();
@@ -111,8 +116,7 @@ const axis = computed(() => ({
               </g>
             </svg>
             <div class="position-axis mono">
-              <span>{{ axis.start }}</span
-              ><span>{{ axis.end }}</span>
+              <span>{{ axis.start }}</span><span>{{ axis.end }}</span>
             </div>
           </template>
           <div class="position-selection">
@@ -156,6 +160,18 @@ const axis = computed(() => ({
       </div>
     </div>
     <p v-else class="position-note">当前范围无匹配记录。</p>
+    <CoordinateReadout :stats="stats" @select="emit('extent', $event)" />
+    <details v-if="stats.chromosomes.length > 1" class="position-distribution">
+      <summary>查看 Contig 分布与图表导出</summary>
+      <Chart
+        title="染色体分布"
+        description="按 VCF 原始 Contig 统计"
+        :data="stats.chromosomes"
+        :measure="measure"
+        interactive
+        @select="emit('contig', $event)"
+      />
+    </details>
     <details v-if="distribution.length > 1" class="position-distribution">
       <summary>查看全部返回的区间与图表导出</summary>
       <Chart

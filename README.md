@@ -19,13 +19,13 @@
 
 ## 真实运行截图
 
-概览将碱基替换矩阵作为主图，右侧对照变异构成、Ti/Tv 和观测坐标。坐标条按 Contig 绘制当前筛选范围内的实际最小与最大 POS，点击可浏览这个区间。每条横轴独立依据其首末 1 Mb 箱定标，范围线不表示区间内的密度、覆盖深度或完整染色体长度。
+首页用于选择当前数据集、查看记录总量与 SNV／InDel 摘要，并进入变异浏览或统计分析。观测坐标图按 Contig 绘制当前筛选范围内的最小与最大 POS，点击可浏览对应记录。每行按首末 1 Mb 箱独立定标，范围线不表示变异密度、覆盖深度或完整染色体长度。
 
-![默认 ClinVar 概览](docs/screenshots/course/clinvar.png)
+完整替换矩阵、Ti/Tv、类型构成、Contig 与位置分布、QUAL 和 FILTER 集中在统计分析页。文件列表和导入维护位于数据集管理页。
 
-[统计分析](docs/screenshots/research/analysis.png) · [变异浏览](docs/screenshots/polish/variants.png) · [数据集管理](docs/screenshots/polish/datasets.png) · [窄屏概览](docs/screenshots/course/mobile.png) · [8 条合成示例](docs/screenshots/course/synthetic.png) · [位置轨道（合成边界测试）](docs/screenshots/research/position.png)
+![默认 ClinVar 研究工作空间](docs/screenshots/workspace-entry/home.png)
 
-[上一版工作台](docs/screenshots/workbench/overview.png)可用于对照精修前的排版。
+[统计分析（ClinVar）](docs/screenshots/workspace-entry/analysis.png) · [统计分析（合成示例）](docs/screenshots/workspace-entry/analysis-synthetic.png) · [窄屏首页](docs/screenshots/workspace-entry/mobile.png) · [变异浏览](docs/screenshots/polish/variants.png) · [数据集管理](docs/screenshots/polish/datasets.png)
 
 ## 快速运行
 

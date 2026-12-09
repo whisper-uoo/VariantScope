@@ -274,9 +274,6 @@ function browsePosition(position: PositionBin) {
 function browseSubstitution(ref: string, alt: string) {
   browseSelection({ type: "SNV", ref, alt });
 }
-function browseCategory(type: string) {
-  browseSelection({ type, ref: "", alt: "" });
-}
 async function focusSearch() {
   navigate("variants");
   await nextTick();
@@ -772,10 +769,7 @@ onBeforeUnmount(() => {
                   :current="current"
                   :selected="selected"
                   @select="choose"
-                  @substitution="browseSubstitution"
-                  @category="browseCategory"
                   @navigate="navigate"
-                  @open="openDataset"
                   @extent="browseSelection"
                   @reset="reset"
                 />
@@ -832,6 +826,7 @@ onBeforeUnmount(() => {
                   @substitution="browseSubstitution"
                   @filter="chartFilter"
                   @position="browsePosition"
+                  @extent="browseSelection"
                 />
               </div>
             </div>

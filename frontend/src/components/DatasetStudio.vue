@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import type { Dataset, Statistics } from "../lib/domain";
-import { number } from "../lib/domain";
+import { groupCount, number, percentage } from "../lib/domain";
 import UiIcon from "./UiIcon.vue";
-defineProps<{
+const props = defineProps<{
   current?: Dataset;
   datasets: Dataset[];
   selected?: number;
@@ -12,15 +13,21 @@ defineProps<{
 defineEmits<{
   select: [number | undefined];
   browse: [];
+  analyze: [];
   reset: [];
 }>();
+const snv = computed(() => groupCount(props.stats, "SNV"));
+const indel = computed(
+  () =>
+    groupCount(props.stats, "INSERTION") + groupCount(props.stats, "DELETION"),
+);
 </script>
 <template>
-  <header class="studio-identity research-context" aria-label="数据集研究概览">
+  <header class="workspace-entry-header">
     <div class="studio-dataset">
-      <h1>数据集概览</h1>
+      <h1>研究工作空间</h1>
       <div class="studio-file-control">
-        <label for="active-dataset">分析文件</label
+        <label for="active-dataset">当前数据集</label
         ><select
           id="active-dataset"
           :value="selected ?? ''"
@@ -48,14 +55,24 @@ defineEmits<{
         <span>{{ filtered ? "已筛选范围" : "完整导入范围" }}</span>
       </div>
     </div>
-    <div class="studio-records">
+    <dl class="workspace-summary">
       <div>
-        <strong class="tabular">{{ number(stats.total) }}</strong><span
-          >条变异记录</span
-        >
+        <dt>变异记录</dt>
+        <dd>{{ number(stats.total) }}</dd>
       </div>
-      <button class="button secondary studio-browse" @click="$emit('browse')">
-        浏览记录 <UiIcon name="chevron" />
+      <div>
+        <dt>SNV</dt>
+        <dd>{{ percentage(snv, stats.total) }}</dd>
+      </div>
+      <div>
+        <dt>InDel</dt>
+        <dd>{{ percentage(indel, stats.total) }}</dd>
+      </div>
+    </dl>
+    <div class="workspace-actions">
+      <button class="button primary" @click="$emit('browse')">浏览变异</button>
+      <button class="button secondary" @click="$emit('analyze')">
+        进入统计分析 <UiIcon name="chevron" />
       </button>
     </div>
   </header>

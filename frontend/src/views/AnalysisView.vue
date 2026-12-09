@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, defineAsyncComponent } from "vue";
 import type { Statistics, Filters, PositionBin } from "../lib/domain";
-import { number } from "../lib/domain";
+import { number, percentage } from "../lib/domain";
 import { qualityAvailability } from "../lib/studio";
 import SubstitutionMatrix from "../components/SubstitutionMatrix.vue";
 import ResearchFindings from "../components/ResearchFindings.vue";
@@ -12,6 +12,7 @@ const emit = defineEmits<{
   filter: [keyof Filters, string];
   substitution: [string, string];
   position: [PositionBin];
+  extent: [{ chrom: string; start: string; end: string }];
 }>();
 const measure = ref<"count" | "share">("count"),
   section = ref("all");
@@ -95,6 +96,7 @@ const quality = computed(() => qualityAvailability(p.stats));
       :measure="measure"
       @select="emit('position', $event)"
       @contig="emit('filter', 'chrom', $event)"
+      @extent="emit('extent', $event)"
     />
     <section
       v-if="section !== 'composition'"
@@ -105,7 +107,12 @@ const quality = computed(() => qualityAvailability(p.stats));
         <span class="research-index" aria-hidden="true">03</span>
         <div>
           <h2 id="analysis-quality">质量与过滤</h2>
-          <p>QUAL 与 FILTER 分别统计，保留原始缺失状态。</p>
+          <p>
+            QUAL 可用 {{ number(quality.provided) }} 条（{{
+              percentage(quality.provided, stats.total)
+            }}） · 缺失 {{ number(quality.missing) }} 条。FILTER
+            按原始标签统计。
+          </p>
         </div>
       </header>
       <div class="studio-quality-grid research-quality">

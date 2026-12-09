@@ -1,9 +1,4 @@
 /* Shared layout for the overview and the analytical report. */
-.research-context.studio-identity {
-  padding: 10px 0 3px;
-  border-bottom: 0;
-}
-
 .research-chapter {
   margin-block: 22px 30px;
 }
@@ -106,15 +101,6 @@
 
 .research-findings .titv-relation {
   margin-top: 14px;
-}
-
-.genomic-overview .overview-evidence .evidence-panel {
-  background: transparent;
-  border-top: 0;
-}
-
-.overview-evidence .evidence-block:first-of-type {
-  padding-inline-start: 0;
 }
 
 .research-quality.studio-quality-grid {
@@ -236,34 +222,73 @@
     border-left: 0;
     border-top: 1px solid var(--border);
   }
-
-  .overview-evidence .evidence-block {
-    padding-inline: 0;
-  }
 }
 
-/* The figure has a quiet paper surface; its side column holds comparable readouts. */
-.genomic-overview .matrix-panel {
-  padding: 14px clamp(12px, 1.5vw, 22px) 12px;
-  background: #fafbf9;
-  box-shadow: inset 0 2px #b3c8c6;
+.view-overview .page-content {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 57px);
 }
 
-.genomic-overview .research-context h1 {
-  font-size: clamp(24px, 2.25vw, 32px);
+.view-overview .page-footer {
+  margin-top: auto;
 }
 
-.genomic-overview .studio-records strong {
-  color: #245952;
+.workspace-entry {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  padding-block: clamp(22px, 5vw, 70px) 32px;
 }
 
-.overview-readouts {
-  min-width: 0;
-  background: #edf3f3;
+.workspace-entry-header h1 {
+  margin: 0 0 20px;
+  font: 600 clamp(25px, 4vw, 34px)/1.25 var(--font-ui);
 }
 
-.overview-readouts .research-findings {
-  margin-top: 0;
+.workspace-entry-header .studio-file-control select {
+  height: 36px;
+  max-width: min(100%, 350px);
+}
+
+.workspace-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px clamp(22px, 5vw, 56px);
+  margin: 28px 0 22px;
+}
+
+.workspace-summary dt {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.workspace-summary dd {
+  margin: 3px 0 0;
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.workspace-summary > div:first-child dd {
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.workspace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workspace-entry .coordinate-readout {
+  margin-top: 32px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+}
+
+.studio-analysis .coordinate-readout {
+  margin-top: 14px;
 }
 
 .coordinate-readout {
@@ -280,7 +305,7 @@
   margin-bottom: 6px;
 }
 
-.coordinate-readout h3 {
+.coordinate-readout :is(h2, h3) {
   margin: 0;
   font: 600 14px/1.4 var(--font-ui);
 }
